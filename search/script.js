@@ -11,6 +11,8 @@ let allElements = [
     document.querySelector(".filters")
 ]
 
+let searchIDCheckboxes = []
+
 // console.log(allElements)
 
 let isOpened = 0
@@ -148,7 +150,6 @@ let searchBar = document.getElementById("word-search")
 searchBar.addEventListener("click", () => { searchBar.select() })
 
 let resultContainer = document.getElementById("resultContainer")
-let searchIDCheckboxes = []
 
 function addCheckboxIDToArray() {
     searchIDCheckboxes = []
@@ -178,7 +179,10 @@ const words = [
         word: "Барвистий", part_of_speech: "Прикметник", synonyms: ["Різнобарвний"]
     },
     {
-        word: "Туга", part_of_speech: "Іменник", synonyms: ["Журба"]
+        word: "Туга", part_of_speech: "Іменник", synonyms: ["Сум"]
+    },
+    {
+        word: "Сум", part_of_speech: "Іменник", synonyms: ["Туга"]
     },
     {
         word: "Чарівний", part_of_speech: "Прикметник", synonyms: ["Казковий"]
@@ -227,9 +231,12 @@ searchBar.addEventListener("input", () => {
     const baseWords = []
 
     words.forEach(record => {
+        searchIDCheckboxes.forEach(filter => {
+            console.log("Фільтри: "+record[filter])
+        });
         let lowerCaseWord = record.word.toLowerCase()
         let isInclude = lowerCaseWord.includes(searchBarInput)
-        console.log(record.word + " Include: " + isInclude)
+        // console.log(record.word + " Include: " + isInclude)
         if (isInclude === true) {
             baseWords.push(record)
         }
