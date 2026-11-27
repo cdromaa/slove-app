@@ -110,6 +110,15 @@ spanFilters.forEach(filter => {
 checkboxFilters.forEach(checkbox => {
     checkbox.addEventListener('change', () => {
         console.log(`${checkbox.name} is now ${checkbox.checked ? 'checked' : 'unchecked'}`);
+
+        let activeCount = document.querySelectorAll(
+            "#option-container input:checked"
+        ).length
+
+        if (activeCount === 0) {
+            checkbox.checked = true
+        }
+        
         updateFiltersState()
     });
 });
@@ -232,7 +241,7 @@ searchBar.addEventListener("input", () => {
 
     words.forEach(record => {
         searchIDCheckboxes.forEach(filter => {
-            console.log("Фільтри: "+record[filter])
+            console.log("Фільтри: " + record[filter])
         });
         let lowerCaseWord = record.word.toLowerCase()
         let isInclude = lowerCaseWord.includes(searchBarInput)
