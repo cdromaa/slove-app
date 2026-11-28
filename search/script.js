@@ -97,6 +97,14 @@ let spanFilters = document.querySelectorAll(".filters>span")
 
 spanFilters.forEach(filter => {
     filter.addEventListener("click", () => {
+        const activeCount = document.querySelectorAll(
+            "#option-container input:checked"
+        ).length
+
+        if (activeCount <= 1) {
+            return
+        }
+
         filter.style.display = "none"
         let filterID = filter.id
         let filterIDResult = filterID.replace(/-filter$/, "")
@@ -104,6 +112,7 @@ spanFilters.forEach(filter => {
         document.getElementById(filterIDResult).checked = false
 
         updateFiltersState()
+        updateSearchResults()
     })
 });
 
@@ -118,8 +127,9 @@ checkboxFilters.forEach(checkbox => {
         if (activeCount === 0) {
             checkbox.checked = true
         }
-        
+
         updateFiltersState()
+        updateSearchResults()
     });
 });
 
@@ -156,7 +166,9 @@ function updateFiltersState() {
 
 let searchBar = document.getElementById("word-search")
 
-searchBar.addEventListener("click", () => { searchBar.select() })
+searchBar.addEventListener("click", () => {
+    searchBar.select()
+})
 
 let resultContainer = document.getElementById("resultContainer")
 
@@ -175,60 +187,63 @@ function addCheckboxIDToArray() {
 checkboxFilters.forEach(searchID => {
     searchID.addEventListener('change', () => {
         addCheckboxIDToArray()
+        updateSearchResults()
     });
 });
+
+addCheckboxIDToArray()
 
 // ТЕСТ ПОШУК
 
 const words = [
     {
-        word: "Абетка", part_of_speech: "Іменник", synonyms: ["Азбука"]
+        "word": "Абетка", "part_of_speech": "Іменник", "synonyms": ["Азбука"]
     },
     {
-        word: "Барвистий", part_of_speech: "Прикметник", synonyms: ["Різнобарвний"]
+        "word": "Барвистий", "part_of_speech": "Прикметник", "synonyms": ["Різнобарвний"]
     },
     {
-        word: "Туга", part_of_speech: "Іменник", synonyms: ["Сум"]
+        "word": "Туга", "part_of_speech": "Іменник", "synonyms": ["Сум"]
     },
     {
-        word: "Сум", part_of_speech: "Іменник", synonyms: ["Туга"]
+        "word": "Сум", "part_of_speech": "Іменник", "synonyms": ["Туга"]
     },
     {
-        word: "Чарівний", part_of_speech: "Прикметник", synonyms: ["Казковий"]
+        "word": "Чарівний", "part_of_speech": "Прикметник", "synonyms": ["Казковий"]
     },
     {
-        word: "Одвірок", part_of_speech: "Іменник", synonyms: ["Відвірок"]
+        "word": "Одвірок", "part_of_speech": "Іменник", "synonyms": ["Відвірок"]
     },
     {
-        word: "Трутень", part_of_speech: "Іменник", synonyms: ["Дармоїд"]
+        "word": "Трутень", "part_of_speech": "Іменник", "synonyms": ["Дармоїд"]
     },
     {
-        word: "Мучний", part_of_speech: "Прикметник", synonyms: ["Борошняний"]
+        "word": "Мучний", "part_of_speech": "Прикметник", "synonyms": ["Борошняний"]
     },
     {
-        word: "Балаканина", part_of_speech: "Іменник", synonyms: ["Балачки"]
+        "word": "Балаканина", "part_of_speech": "Іменник", "synonyms": ["Балачки"]
     },
     {
-        word: "Загонич", part_of_speech: "Іменник", synonyms: ["Гучок"]
+        "word": "Загонич", "part_of_speech": "Іменник", "synonyms": ["Гучок"]
     },
     {
-        word: "Винозорий", part_of_speech: "Іменник", synonyms: ["Далекозорий"]
+        "word": "Винозорий", "part_of_speech": "Іменник", "synonyms": ["Далекозорий"]
     },
     {
-        word: "Тлумачний", part_of_speech: "Іменник", synonyms: ["Пояснювальний"]
+        "word": "Тлумачний", "part_of_speech": "Іменник", "synonyms": ["Пояснювальний"]
     },
     {
-        word: "Осіяний", part_of_speech: "Прикметник", synonyms: ["Сонцеясний"]
+        "word": "Осіяний", "part_of_speech": "Прикметник", "synonyms": ["Сонцеясний"]
     },
     {
-        word: "П'ята", part_of_speech: "Прикметник", synonyms: ["П'ятка"]
+        "word": "П'ята", "part_of_speech": "Прикметник", "synonyms": ["П'ятка"]
     },
     {
-        word: "Точний", part_of_speech: "Іменник", synonyms: ["Прецизийний"]
+        "word": "Точний", "part_of_speech": "Іменник", "synonyms": ["Прецизийний"]
     }
 ]
 
-searchBar.addEventListener("input", () => {
+function updateSearchResults() {
     let searchBarInput = searchBar.value.trim().toLowerCase()
     console.log(searchBarInput)
 
@@ -240,16 +255,29 @@ searchBar.addEventListener("input", () => {
     const baseWords = []
 
     words.forEach(record => {
+        let isInclude = false
+
         searchIDCheckboxes.forEach(filter => {
-            console.log("Фільтри: " + record[filter])
-        });
-        let lowerCaseWord = record.word.toLowerCase()
-        let isInclude = lowerCaseWord.includes(searchBarInput)
-        // console.log(record.word + " Include: " + isInclude)
+            let value = record[filter]
+
+            if (Array.isArray(value)) {
+                value.forEach(synonym => {
+                    if (synonym.toLowerCase().includes(searchBarInput)) {
+                        isInclude = true
+                    }
+                })
+            }
+            else if (typeof value === "string") {
+                if (value.toLowerCase().includes(searchBarInput)) {
+                    isInclude = true
+                }
+            }
+        })
+
         if (isInclude === true) {
             baseWords.push(record)
         }
-    });
+    })
 
     resultContainer.innerHTML = ""
 
@@ -266,4 +294,8 @@ searchBar.addEventListener("input", () => {
     }
 
     console.log(baseWords)
+}
+
+searchBar.addEventListener("input", () => {
+    updateSearchResults()
 })
