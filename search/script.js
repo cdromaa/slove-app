@@ -195,53 +195,66 @@ addCheckboxIDToArray()
 
 // ТЕСТ ПОШУК
 
-const words = [
-    {
-        "word": "Абетка", "part_of_speech": "Іменник", "synonyms": ["Азбука"]
-    },
-    {
-        "word": "Барвистий", "part_of_speech": "Прикметник", "synonyms": ["Різнобарвний"]
-    },
-    {
-        "word": "Туга", "part_of_speech": "Іменник", "synonyms": ["Сум"]
-    },
-    {
-        "word": "Сум", "part_of_speech": "Іменник", "synonyms": ["Туга"]
-    },
-    {
-        "word": "Чарівний", "part_of_speech": "Прикметник", "synonyms": ["Казковий"]
-    },
-    {
-        "word": "Одвірок", "part_of_speech": "Іменник", "synonyms": ["Відвірок"]
-    },
-    {
-        "word": "Трутень", "part_of_speech": "Іменник", "synonyms": ["Дармоїд"]
-    },
-    {
-        "word": "Мучний", "part_of_speech": "Прикметник", "synonyms": ["Борошняний"]
-    },
-    {
-        "word": "Балаканина", "part_of_speech": "Іменник", "synonyms": ["Балачки"]
-    },
-    {
-        "word": "Загонич", "part_of_speech": "Іменник", "synonyms": ["Гучок"]
-    },
-    {
-        "word": "Винозорий", "part_of_speech": "Іменник", "synonyms": ["Далекозорий"]
-    },
-    {
-        "word": "Тлумачний", "part_of_speech": "Іменник", "synonyms": ["Пояснювальний"]
-    },
-    {
-        "word": "Осіяний", "part_of_speech": "Прикметник", "synonyms": ["Сонцеясний"]
-    },
-    {
-        "word": "П'ята", "part_of_speech": "Прикметник", "synonyms": ["П'ятка"]
-    },
-    {
-        "word": "Точний", "part_of_speech": "Іменник", "synonyms": ["Прецизийний"]
-    }
-]
+// const words = [
+//     {
+//         "word": "Абетка", "part_of_speech": "Іменник", "synonyms": ["Азбука"]
+//     },
+//     {
+//         "word": "Барвистий", "part_of_speech": "Прикметник", "synonyms": ["Різнобарвний"]
+//     },
+//     {
+//         "word": "Туга", "part_of_speech": "Іменник", "synonyms": ["Сум"]
+//     },
+//     {
+//         "word": "Сум", "part_of_speech": "Іменник", "synonyms": ["Туга"]
+//     },
+//     {
+//         "word": "Чарівний", "part_of_speech": "Прикметник", "synonyms": ["Казковий"]
+//     },
+//     {
+//         "word": "Одвірок", "part_of_speech": "Іменник", "synonyms": ["Відвірок"]
+//     },
+//     {
+//         "word": "Трутень", "part_of_speech": "Іменник", "synonyms": ["Дармоїд"]
+//     },
+//     {
+//         "word": "Мучний", "part_of_speech": "Прикметник", "synonyms": ["Борошняний"]
+//     },
+//     {
+//         "word": "Балаканина", "part_of_speech": "Іменник", "synonyms": ["Балачки"]
+//     },
+//     {
+//         "word": "Загонич", "part_of_speech": "Іменник", "synonyms": ["Гучок"]
+//     },
+//     {
+//         "word": "Винозорий", "part_of_speech": "Іменник", "synonyms": ["Далекозорий"]
+//     },
+//     {
+//         "word": "Тлумачний", "part_of_speech": "Іменник", "synonyms": ["Пояснювальний"]
+//     },
+//     {
+//         "word": "Осіяний", "part_of_speech": "Прикметник", "synonyms": ["Сонцеясний"]
+//     },
+//     {
+//         "word": "П'ята", "part_of_speech": "Прикметник", "synonyms": ["П'ятка"]
+//     },
+//     {
+//         "word": "Точний", "part_of_speech": "Іменник", "synonyms": ["Прецизийний"]
+//     }
+// ]
+
+let words = []
+
+fetch("../main/words.json")
+    .then(res => res.json())
+    .then(data => {
+        words = data;
+        console.log(words)
+    })
+
+searchBar.addEventListener("input", () => {
+    updateSearchResults()
+})
 
 function updateSearchResults() {
     let searchBarInput = searchBar.value.trim().toLowerCase()
@@ -282,10 +295,20 @@ function updateSearchResults() {
     resultContainer.innerHTML = ""
 
     for (let i = 0; i < baseWords.length; i++) {
+        let synonymsSpan = ""
+
+        baseWords[i].synonyms.forEach((synonym, index) => {
+            synonymsSpan += `<span>${synonym}</span>`
+
+            if (index < baseWords[i].synonyms.length - 1) {
+                synonymsSpan += ", "
+            }
+        })
+
         resultContainer.innerHTML += `<div class="result">
             <span class="word-span match">${baseWords[i].word}</span>
             <span class='result-label'><b>Частина мови: </b><span>${baseWords[i].part_of_speech}</span></span>
-            <span class='result-label'><b>Синоніми: </b><span>${baseWords[i].synonyms}</span>, <span>Placeholder</span></span>
+            <span class='result-label'><b>Синоніми: </b><span>${synonymsSpan}</span></span>
         </div>`
     }
 
@@ -295,7 +318,3 @@ function updateSearchResults() {
 
     console.log(baseWords)
 }
-
-searchBar.addEventListener("input", () => {
-    updateSearchResults()
-})
