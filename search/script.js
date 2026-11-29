@@ -295,10 +295,22 @@ function updateSearchResults() {
     resultContainer.innerHTML = ""
 
     for (let i = 0; i < baseWords.length; i++) {
+        let wordIsMatch = searchIDCheckboxes.includes("word") &&
+            baseWords[i].word.toLowerCase().includes(searchBarInput)
+        let partOfSpeechIsMatch = searchIDCheckboxes.includes("part_of_speech") &&
+            baseWords[i].part_of_speech.toLowerCase().includes(searchBarInput)
+
+        let wordClass = wordIsMatch ? "match" : ""
+        let partOfSpeechClass = partOfSpeechIsMatch ? "match" : ""
+        // 
+
         let synonymsSpan = ""
 
         baseWords[i].synonyms.forEach((synonym, index) => {
-            synonymsSpan += `<span>${synonym}</span>`
+            let synonymsIsMatch = searchIDCheckboxes.includes("synonyms") && synonym.toLowerCase().includes(searchBarInput)
+            let synonymsClass = synonymsIsMatch ? "match" : ""
+
+            synonymsSpan += `<span class="${synonymsClass}">${synonym}</span>`
 
             if (index < baseWords[i].synonyms.length - 1) {
                 synonymsSpan += ", "
@@ -306,8 +318,8 @@ function updateSearchResults() {
         })
 
         resultContainer.innerHTML += `<div class="result">
-            <span class="word-span match">${baseWords[i].word}</span>
-            <span class='result-label'><b>Частина мови: </b><span>${baseWords[i].part_of_speech}</span></span>
+            <span class="word-span ${wordClass}">${baseWords[i].word}</span>
+            <span class='result-label'><b>Частина мови: </b><span class='${partOfSpeechClass}'>${baseWords[i].part_of_speech}</span></span>
             <span class='result-label'><b>Синоніми: </b><span>${synonymsSpan}</span></span>
         </div>`
     }
