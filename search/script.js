@@ -257,6 +257,11 @@ searchBar.addEventListener("input", () => {
     updateSearchResults()
 })
 
+let cleanWord
+let linkToGorohHTML
+
+let continueBtn = document.getElementById("continueBtn")
+
 function updateSearchResults() {
     let searchBarInput = searchBar.value.trim().toLowerCase()
     console.log(searchBarInput)
@@ -318,9 +323,12 @@ function updateSearchResults() {
             }
         })
 
+        // cleanWord = baseWords[i].word.replace(/[\u0301]/g, "");
+        // linkToGorohHTML = `https://goroh.pp.ua/%D0%A2%D0%BB%D1%83%D0%BC%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8F/${cleanWord}`;
+
         resultContainer.innerHTML += `<div class="result">
-            <span class="result-arrow-link"><img src="../icons/arrow_upward.svg" alt="arrow-up"></span>
-            <span class="word-span ${wordClass}">${baseWords[i].word}</span>
+            <span class="result-arrow-link"><img src="../icons/arrow_upward.svg" alt="arrow-up" onclick="showAlert()"></span>
+            <span class="word-span ${wordClass}" id="word_span">${baseWords[i].word}</span>
             <span class='result-label'><b>Частина мови: </b><span class='${partOfSpeechClass}'>${baseWords[i].part_of_speech}</span></span>
             <span class='result-label'><b>Синоніми: </b><span>${synonymsSpan}</span></span>
         </div>`
@@ -331,4 +339,23 @@ function updateSearchResults() {
     }
 
     console.log(baseWords)
+}
+
+// КНОПКИ ПОПЕРЕДЖЕННЯ
+
+let alertContainer = document.getElementById("alert_container")
+
+function showAlert() {
+    alertContainer.style.display = "flex"
+
+    let wordSpanContent = document.getElementById("word_span").textContent
+
+    cleanWord = wordSpanContent.replace(/[\u0301]/g, "");
+    linkToGorohHTML = `https://goroh.pp.ua/%D0%A2%D0%BB%D1%83%D0%BC%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8F/${cleanWord}`;
+
+    continueBtn.innerHTML = `<a href="${linkToGorohHTML}" target='_blank' rel="noopener noreferrer">Продовжити</a>`
+}
+
+function discardLink() {
+    alertContainer.style.display = "none"
 }
