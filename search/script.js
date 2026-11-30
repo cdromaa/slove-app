@@ -112,6 +112,7 @@ spanFilters.forEach(filter => {
         document.getElementById(filterIDResult).checked = false
 
         updateFiltersState()
+        addCheckboxIDToArray()
         updateSearchResults()
     })
 });
@@ -318,6 +319,7 @@ function updateSearchResults() {
         })
 
         resultContainer.innerHTML += `<div class="result">
+            <span class="result-arrow-link"><img src="../icons/arrow_upward.svg" alt="arrow-up"></span>
             <span class="word-span ${wordClass}">${baseWords[i].word}</span>
             <span class='result-label'><b>Частина мови: </b><span class='${partOfSpeechClass}'>${baseWords[i].part_of_speech}</span></span>
             <span class='result-label'><b>Синоніми: </b><span>${synonymsSpan}</span></span>

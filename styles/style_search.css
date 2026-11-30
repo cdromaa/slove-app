@@ -361,12 +361,6 @@ b {
     margin: 0; */
 }
 
-.result-arrow-icon img {
-    filter: brightness(0);
-    transform: rotate(45deg);
-    width: 25px;
-}
-
 .blured {
     filter: blur(5px);
     transition: all ease-in-out 0.3s;
@@ -385,4 +379,18 @@ b {
     padding: 2px;
     border-radius: 15px;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+.result-arrow-link {
+    width: 100%;
+    position: relative;
+    z-index: 1005;
+}
+
+.result-arrow-link img {
+    width: 25px;
+    filter: brightness(0);
+    transform: rotate(45deg);
+    position: absolute;
+    right: 0;
 }
