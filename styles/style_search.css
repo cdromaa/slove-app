@@ -71,7 +71,10 @@ body {
 }
 
 .alert-container {
-    position: absolute;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10000;
     width: 75%;
     min-height: 100px;
