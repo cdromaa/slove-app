@@ -16,6 +16,7 @@ let searchIDCheckboxes = []
 // console.log(allElements)
 
 let isOpened = 0
+let alertShown = 0
 
 dropdownBtn.addEventListener("click", () => {
     if (isOpened == 0) {
@@ -71,6 +72,27 @@ overlay.addEventListener("click", () => {
         }, 400);
 
         dropdownBtn.style.borderRadius = "25px";
+    }
+    if (alertShown === 1) {
+        alertShown = 0
+
+        alertContainer.classList.remove("scale-in-center")
+        alertContainer.classList.add("scale-down-center")
+        overlay.style.display = "none"
+        overlay.style.display = "none"
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.remove("blured")
+                element.classList.add("unblured")
+            }
+        })
+
+        dropdownBtn.classList.remove("blured")
+        dropdownBtn.classList.add("unblured")
+
+        setTimeout(() => {
+            alertContainer.style.display = "none";
+        }, 400);
     }
 })
 
@@ -346,24 +368,87 @@ function updateSearchResults() {
 let alertContainer = document.getElementById("alert_container")
 
 function showAlert(element) {
-    let resultContainer = element.closest(".result")
-    console.log(resultContainer)
+    if (alertShown === 0) {
+        alertShown = 1
+        console.log(alertShown)
 
-    let actualWordSpan = resultContainer.querySelector(".word-span").textContent
-    console.log(actualWordSpan)
+        let resultContainer = element.closest(".result")
+        console.log(resultContainer)
 
-    cleanWord = actualWordSpan.replace(/[\u0301]/g, "");
-    linkToGorohHTML = `https://goroh.pp.ua/%D0%A2%D0%BB%D1%83%D0%BC%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8F/${cleanWord}`;
+        let actualWordSpan = resultContainer.querySelector(".word-span").textContent
+        console.log(actualWordSpan)
 
-    alertContainer.style.display = "flex"
+        cleanWord = actualWordSpan.replace(/[\u0301]/g, "");
+        linkToGorohHTML = `https://goroh.pp.ua/%D0%A2%D0%BB%D1%83%D0%BC%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8F/${cleanWord}`;
 
-    continueBtn.innerHTML = `<a href="${linkToGorohHTML}" target='_blank' rel="noopener noreferrer">Продовжити</a>`
+        alertContainer.classList.remove("scale-down-center")
+        alertContainer.classList.add("scale-in-center")
+        alertContainer.style.display = "flex"
+        overlay.style.display = "unset"
+
+        continueBtn.innerHTML = `<a href="${linkToGorohHTML}" target='_blank' rel="noopener noreferrer">Продовжити</a>`
+
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.add("blured")
+                element.classList.remove("unblured")
+            }
+        })
+
+        dropdownBtn.classList.add("blured")
+        dropdownBtn.classList.remove("unblured")
+
+    }
 }
 
 function discardLink() {
-    alertContainer.style.display = "none"
+    if (alertShown === 1) {
+        alertShown = 0
+        console.log(alertShown)
+
+        alertContainer.classList.remove("scale-in-center")
+        alertContainer.classList.add("scale-down-center")
+        overlay.style.display = "none"
+
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.remove("blured")
+                element.classList.add("unblured")
+            }
+        })
+
+        dropdownBtn.classList.remove("blured")
+        dropdownBtn.classList.add("unblured")
+
+        setTimeout(() => {
+            alertContainer.style.display = "none";
+        }, 400);
+    }
 }
 
 function continueLink() {
-    alertContainer.style.display = "none"
+    if (alertShown === 1) {
+        alertShown = 0
+        console.log(alertShown)
+
+        alertContainer.classList.remove("scale-in-center")
+        alertContainer.classList.add("scale-down-center")
+        overlay.style.display = "none"
+
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.remove("blured")
+                element.classList.add("unblured")
+            }
+        })
+
+        dropdownBtn.classList.remove("blured")
+        dropdownBtn.classList.add("unblured")
+
+        setTimeout(() => {
+            alertContainer.style.display = "none";
+        }, 400);
+
+        alertContainer.style.display = "none"
+    }
 }
