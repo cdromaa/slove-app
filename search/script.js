@@ -370,13 +370,10 @@ let alertContainer = document.getElementById("alert_container")
 function showAlert(element) {
     if (alertShown === 0) {
         alertShown = 1
-        console.log(alertShown)
 
         let resultContainer = element.closest(".result")
-        console.log(resultContainer)
 
         let actualWordSpan = resultContainer.querySelector(".word-span").textContent
-        console.log(actualWordSpan)
 
         cleanWord = actualWordSpan.replace(/[\u0301]/g, "");
         linkToGorohHTML = `https://goroh.pp.ua/%D0%A2%D0%BB%D1%83%D0%BC%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8F/${cleanWord}`;
@@ -402,34 +399,16 @@ function showAlert(element) {
 }
 
 function discardLink() {
-    if (alertShown === 1) {
-        alertShown = 0
-        console.log(alertShown)
-
-        alertContainer.classList.remove("scale-in-center")
-        alertContainer.classList.add("scale-down-center")
-        overlay.style.display = "none"
-
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.remove("blured")
-                element.classList.add("unblured")
-            }
-        })
-
-        dropdownBtn.classList.remove("blured")
-        dropdownBtn.classList.add("unblured")
-
-        setTimeout(() => {
-            alertContainer.style.display = "none";
-        }, 400);
-    }
+    closeAlert()
 }
 
 function continueLink() {
+    closeAlert()
+}
+
+function closeAlert() {
     if (alertShown === 1) {
         alertShown = 0
-        console.log(alertShown)
 
         alertContainer.classList.remove("scale-in-center")
         alertContainer.classList.add("scale-down-center")
@@ -447,8 +426,6 @@ function continueLink() {
 
         setTimeout(() => {
             alertContainer.style.display = "none";
-        }, 400);
-
-        alertContainer.style.display = "none"
+        }, 300);
     }
 }
