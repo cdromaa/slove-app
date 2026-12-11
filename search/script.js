@@ -79,7 +79,6 @@ overlay.addEventListener("click", () => {
         alertContainer.classList.remove("scale-in-center")
         alertContainer.classList.add("scale-down-center")
         overlay.style.display = "none"
-        overlay.style.display = "none"
         allElements.forEach((element) => {
             if (element) {
                 element.classList.remove("blured")

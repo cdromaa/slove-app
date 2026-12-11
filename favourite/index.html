@@ -24,8 +24,20 @@
 
     <h1>Обране</h1>
 
-    <div class="folders-settings">
-        <button class="settings-btn" id="settings-btn">Сітка <img src="../icons/grid.svg" alt="Сітка"></button>
+    <div class="folders-settings" id="folders-settings">
+        <button class="btn" id="settings-btn"><img src="../icons/grid.svg" alt="Сітка"></button>
+        <button class="btn" id="add-btn" onclick="showAlert(this)">Створити <img src="../icons/add.svg" alt="Додати"></button>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="alert-container" id="alert_container">
+        <span class="alert-text">Назва папки:<br><input type="text" class="search" name="folder-name" id="folder-name" placeholder='Наприклад: "Цікаві слова"'></span>
+        
+        <div class="alert-buttons">
+            <span class="discard" onclick="discardLink()">Скасувати</span>
+            <span class="continue" id="continueBtn" onclick="continueLink()">Створити</span>
+        </div>
     </div>
 
     <div class="container-folders list" id="folders-container">
@@ -36,14 +48,12 @@
         </div>
         <div class="folder">
             <span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
-            <span class="folder-name">Цікаві слова</span>
+            <span class="folder-name">Колоритні слова</span>
             <span class="folder-number-of-words">12 слів</span>
         </div>
     </div>
 
-    <script src="script.js"></script>
-
-    <footer>
+    <footer id="footer">
         <a class="footer-btn a-active"><span class="span-active"><img src="../icons/star.svg"
                     alt="star"></span>Обране</a>
         <a href="../search/index.html" class="footer-btn"><span><img src="../icons/search.svg"
@@ -51,6 +61,8 @@
         <a href="../main/index.html" class="footer-btn"><span><img src="../icons/home.svg" alt="home"></span>Головна</a>
         <a href="../menu/index.html" class="footer-btn"><img src="../icons/menu_open.svg" alt="menu">Меню</a>
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 
