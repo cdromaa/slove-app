@@ -4,6 +4,12 @@
     --background-color: #fdf8e1;
     --word-font: "cormorant garamond";
     --yellow-color: #fae588;
+
+    /* FOLDER PRESSETS */
+    --yellow-main: #fae588;
+    --yellow-second: #f5db66;
+    --blue-main: #8ecae6;
+    --blue-second: #219ebc;
 }
 
 body {
@@ -239,7 +245,6 @@ body {
     align-items: flex-start;
     gap: 5px;
 
-    background-color: var(--yellow-color);
     border-radius: 5px 20px 20px 20px;
     box-shadow: 0 8px 18px rgba(73, 63, 24, 0.1);
 }
@@ -256,7 +261,6 @@ body {
     width: 50%;
     height: 20px;
 
-    background-color: #f5db66;
     border-radius: 12px 0 0 0;
 
     clip-path: polygon(
@@ -265,6 +269,24 @@ body {
         100% 100%,
         0 100%
     );
+}
+
+/* FOLDER PRESSETS */
+
+.yellow {
+    background-color: var(--yellow-main);
+}
+
+.yellow::before {
+    background-color: var(--yellow-second);
+}
+
+.blue {
+    background-color: var(--blue-main);
+}
+
+.blue::before {
+    background-color: var(--blue-second);
 }
 
 .folder-name {
@@ -341,6 +363,6 @@ body {
 
 .btn img {
     filter: brightness(0);
-    width: 20px;
+    width: 15px;
     vertical-align: middle;
 }

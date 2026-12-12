@@ -1,5 +1,31 @@
+let folders = [
+    {
+        "id": 1,
+        "name": "Цікаві слова",
+        "style": "yellow",
+        "wordIDs": []
+    },
+    {
+        "id": 2,
+        "name": "Колоритні слова",
+        "style": "blue",
+        "wordIDs": []
+    }
+]
+
+console.log(folders[1].name)
+console.log(folders[0].style)
+
 let settingsBtn = document.getElementById("settings-btn")
 let foldersContainer = document.getElementById("folders-container")
+
+folders.forEach(element => {
+    foldersContainer.innerHTML += `<div class="folder ${element.style}">
+            <span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
+            <span class="folder-name">${element.name}</span>
+            <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
+        </div>`
+})
 
 let savedView = localStorage.getItem("view")
 
@@ -28,94 +54,94 @@ settingsBtn.addEventListener("click", () => {
 })
 
 function updateView() {
-    foldersContainer.classList.remove("list", "grid")
-    foldersContainer.classList.add(`${view}`)
+        foldersContainer.classList.remove("list", "grid")
+        foldersContainer.classList.add(`${view}`)
 
-    if (view === "list") {
-        settingsBtn.innerHTML = `<img src="../icons/grid.svg" alt="сітка">`
+        if (view === "list") {
+            settingsBtn.innerHTML = `<img src="../icons/grid.svg" alt="сітка">`
+        }
+        else if (view === "grid") {
+            settingsBtn.innerHTML = `<img src="../icons/list.svg" alt="список">`
+        }
     }
-    else if (view === "grid") {
-        settingsBtn.innerHTML = `<img src="../icons/list.svg" alt="список">`
-    }
-}
 
 // ALERT CONTAINER
 
 let alertShown = 0
 
 function showAlert() {
-    if (alertShown === 0) {
-        alertShown = 1
+        if (alertShown === 0) {
+            alertShown = 1
 
-        alertContainer.classList.remove("scale-down-center")
-        alertContainer.classList.add("scale-in-center")
-        alertContainer.style.display = "flex"
-        overlay.style.display = "unset"
+            alertContainer.classList.remove("scale-down-center")
+            alertContainer.classList.add("scale-in-center")
+            alertContainer.style.display = "flex"
+            overlay.style.display = "unset"
 
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.add("blured")
-                element.classList.remove("unblured")
-            }
-        })
+            allElements.forEach((element) => {
+                if (element) {
+                    element.classList.add("blured")
+                    element.classList.remove("unblured")
+                }
+            })
+        }
     }
-}
 
 function discardLink() {
-    closeAlert()
-}
+        closeAlert()
+    }
 
 function continueLink() {
-    closeAlert()
-}
+        closeAlert()
+    }
 
 function closeAlert() {
-    if (alertShown === 1) {
-        alertShown = 0
+        if (alertShown === 1) {
+            alertShown = 0
 
-        alertContainer.classList.remove("scale-in-center")
-        alertContainer.classList.add("scale-down-center")
-        overlay.style.display = "none"
+            alertContainer.classList.remove("scale-in-center")
+            alertContainer.classList.add("scale-down-center")
+            overlay.style.display = "none"
 
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.remove("blured")
-                element.classList.add("unblured")
-            }
-        })
+            allElements.forEach((element) => {
+                if (element) {
+                    element.classList.remove("blured")
+                    element.classList.add("unblured")
+                }
+            })
 
-        setTimeout(() => {
-            alertContainer.style.display = "none";
-        }, 300);
+            setTimeout(() => {
+                alertContainer.style.display = "none";
+            }, 300);
+        }
     }
-}
 
 overlay.addEventListener("click", () => {
-    if (alertShown == 1) {
-        isOpened = 0
-        overlay.style.display = "none"
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.remove("blured")
-                element.classList.add("unblured")
-            }
-        })
-    }
-    if (alertShown === 1) {
-        alertShown = 0
+        if (alertShown == 1) {
+            isOpened = 0
+            overlay.style.display = "none"
+            allElements.forEach((element) => {
+                if (element) {
+                    element.classList.remove("blured")
+                    element.classList.add("unblured")
+                }
+            })
+        }
+        if (alertShown === 1) {
+            alertShown = 0
 
-        alertContainer.classList.remove("scale-in-center")
-        alertContainer.classList.add("scale-down-center")
-        overlay.style.display = "none"
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.remove("blured")
-                element.classList.add("unblured")
-            }
-        })
+            alertContainer.classList.remove("scale-in-center")
+            alertContainer.classList.add("scale-down-center")
+            overlay.style.display = "none"
+            allElements.forEach((element) => {
+                if (element) {
+                    element.classList.remove("blured")
+                    element.classList.add("unblured")
+                }
+            })
 
-        setTimeout(() => {
-            alertContainer.style.display = "none";
-        }, 400);
-    }
-})
+            setTimeout(() => {
+                alertContainer.style.display = "none";
+            }, 400);
+        }
+    })
