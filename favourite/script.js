@@ -128,6 +128,8 @@ function closeAlert() {
             }
         })
 
+        foldersName.value = ""
+
         setTimeout(() => {
             alertContainer.style.display = "none";
         }, 300);
@@ -156,6 +158,8 @@ overlay.addEventListener("click", () => {
                 element.classList.add("unblured")
             }
         })
+
+        foldersName.value = ""
 
         setTimeout(() => {
             alertContainer.style.display = "none";
