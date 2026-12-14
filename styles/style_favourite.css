@@ -199,7 +199,6 @@ body {
     width: 100%;
     left: 0;
     right: 0;
-
 }
 
 .container-folders {
@@ -213,6 +212,24 @@ body {
     gap: 30px;
     overflow-y: auto;
     box-sizing: border-box;
+}
+
+.container-folders span img {
+    filter: brightness(0);
+    width: 15px;
+    vertical-align: middle;
+}
+
+.span-empty {
+    text-align: center;
+    font-family: "Montserrat";
+    font-weight: 500;
+    position: fixed;
+    width: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10002;
 }
 
 .list {

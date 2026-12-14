@@ -1,24 +1,30 @@
-let folders = [
-    {
-        "id": 1,
-        "name": "Цікаві слова",
-        "style": "yellow",
-        "wordIDs": []
-    },
-    {
-        "id": 2,
-        "name": "Колоритні слова",
-        "style": "blue",
-        "wordIDs": []
-    }
-]
+// let folders = [
+//     {
+//         "id": 1,
+//         "name": "Цікаві слова",
+//         "style": "yellow",
+//         "wordIDs": []
+//     },
+//     {
+//         "id": 2,
+//         "name": "Колоритні слова",
+//         "style": "blue",
+//         "wordIDs": []
+//     }
+// ]
 
-console.log(folders[1].name)
-console.log(folders[0].style)
-console.log(folders)
+// let folders = []
+
+// console.log(folders[1].name)
+// console.log(folders[0].style)
+// console.log(folders)
 
 let settingsBtn = document.getElementById("settings-btn")
 let foldersContainer = document.getElementById("folders-container")
+
+let localStorageFolders = localStorage.getItem("folders")
+let savedFolders = JSON.parse(localStorageFolders)
+let folders = savedFolders ?? []
 
 updateFolders()
 
@@ -100,17 +106,22 @@ function continueCreating() {
     updateFolders()
     console.log(folders)
 
+    let foldersData = JSON.stringify(folders)
+    localStorage.setItem("folders", foldersData)
+
     closeAlert()
 }
 
 function updateFolders() {
-    folders.forEach(element => {
-        foldersContainer.innerHTML += `<div class="folder ${element.style}">
+    if (folders.length != null) {
+        folders.forEach(element => {
+            foldersContainer.innerHTML += `<div class="folder ${element.style}">
             <span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
             <span class="folder-name">${element.name}</span>
             <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
         </div>`
-    })
+        })
+    }
 }
 
 function closeAlert() {
@@ -166,3 +177,5 @@ overlay.addEventListener("click", () => {
         }, 400);
     }
 })
+
+document.getElementById("span-empty").style.visibility = folders.length < 1 ? "visible" : "hidden"
