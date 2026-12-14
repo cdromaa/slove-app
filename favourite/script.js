@@ -113,12 +113,13 @@ function continueCreating() {
 
 function updateFolders() {
     if (folders.length < 1) {
+        foldersContainer.innerHTML = ""
         foldersContainer.innerHTML += '<span class="span-empty" id="span-empty">Створи першу папку натиснувши на кнопку «Створити <img src="../icons/add.svg" alt="plus">»</span>'
     } else {
         foldersContainer.innerHTML = ""
         folders.forEach(element => {
-            foldersContainer.innerHTML += `<div class="folder ${element.style}">
-            <span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
+            foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}">
+            <span class="folder-dots" onclick=deleteFolder(this)><img src="../icons/dots.svg" alt="меню"></span>
             <span class="folder-name">${element.name}</span>
             <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
         </div>`
@@ -180,3 +181,15 @@ overlay.addEventListener("click", () => {
         }, 400);
     }
 })
+
+function deleteFolder(folderID) {
+    let folderContainerID = folderID.closest(".folder").dataset.folderId
+    console.log(folderContainerID)
+
+    folders.splice(folderContainerID, 1)
+
+    let foldersData = JSON.stringify(folders)
+    localStorage.setItem("folders", foldersData)
+
+    updateFolders()
+}
