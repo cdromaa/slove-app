@@ -102,7 +102,6 @@ function continueCreating() {
         "wordIDs": []
     })
 
-    foldersContainer.innerHTML = ""
     updateFolders()
     console.log(folders)
 
@@ -113,7 +112,10 @@ function continueCreating() {
 }
 
 function updateFolders() {
-    if (folders.length != null) {
+    if (folders.length < 1) {
+        foldersContainer.innerHTML += '<span class="span-empty" id="span-empty">Створи першу папку натиснувши на кнопку «Створити <img src="../icons/add.svg" alt="plus">»</span>'
+    } else {
+        foldersContainer.innerHTML = ""
         folders.forEach(element => {
             foldersContainer.innerHTML += `<div class="folder ${element.style}">
             <span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
@@ -123,6 +125,7 @@ function updateFolders() {
         })
     }
 }
+
 
 function closeAlert() {
     if (alertShown === 1) {
@@ -177,5 +180,3 @@ overlay.addEventListener("click", () => {
         }, 400);
     }
 })
-
-document.getElementById("span-empty").style.visibility = folders.length < 1 ? "visible" : "hidden"

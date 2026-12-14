@@ -221,6 +221,7 @@ body {
 }
 
 .span-empty {
+    /* visibility: visible; */
     text-align: center;
     font-family: "Montserrat";
     font-weight: 500;
