@@ -1,18 +1,3 @@
-// let folders = [
-//     {
-//         "id": 1,
-//         "name": "Цікаві слова",
-//         "style": "yellow",
-//         "wordIDs": []
-//     },
-//     {
-//         "id": 2,
-//         "name": "Колоритні слова",
-//         "style": "blue",
-//         "wordIDs": []
-//     }
-// ]
-
 // let folders = []
 
 // console.log(folders[1].name)
@@ -25,6 +10,8 @@ let foldersContainer = document.getElementById("folders-container")
 let localStorageFolders = localStorage.getItem("folders")
 let savedFolders = JSON.parse(localStorageFolders)
 let folders = savedFolders ?? []
+
+let folderSettingContainer = document.getElementById("folder-settings")
 
 updateFolders()
 
@@ -119,7 +106,7 @@ function updateFolders() {
         foldersContainer.innerHTML = ""
         folders.forEach(element => {
             foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}">
-            <span class="folder-dots" onclick=deleteFolder(this)><img src="../icons/dots.svg" alt="меню"></span>
+            <span class="folder-dots" onclick="openFolderSettings(this)"><img src="../icons/dots.svg" alt="меню"></span>
             <span class="folder-name">${element.name}</span>
             <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
         </div>`
@@ -182,14 +169,26 @@ overlay.addEventListener("click", () => {
     }
 })
 
-function deleteFolder(folderID) {
-    let folderContainerID = folderID.closest(".folder").dataset.folderId
+function deleteFolder(clickedElement) {
+    let folderContainerID = clickedElement.closest(".folder").dataset.folderId
     console.log(folderContainerID)
 
-    folders.splice(folderContainerID, 1)
+    folders = folders.filter(folder => folder.id !== folderContainerID)
 
     let foldersData = JSON.stringify(folders)
     localStorage.setItem("folders", foldersData)
 
     updateFolders()
+}
+
+let selectedFolderId = null
+
+function openFolderSettings(folderId) {
+    selectedFolderId = folderId
+    folderSettingContainer.style.display = "flex"
+}
+
+function closeFolderSettings() {
+    selectedFolderId = null
+    folderSettingContainer.style.display = "none"
 }

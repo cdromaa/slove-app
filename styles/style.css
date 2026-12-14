@@ -170,7 +170,7 @@ footer {
 
     /* Бонус для сучасних смартфонів (враховує шторку/смужку внизу екрана) */
     padding-bottom: env(safe-area-inset-bottom);
-    box-shadow: 0px 0px 50px #fdf8e1;
+    box-shadow: 0px 0px 15px #e1cd74;
 }
 
 footer a {
