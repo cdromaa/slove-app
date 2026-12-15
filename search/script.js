@@ -45,6 +45,7 @@ dropdownBtn.addEventListener("click", () => {
         dropdownMenu.classList.remove("scale-up-right")
         dropdownMenu.classList.add("scale-down-right")
         dropdownBtn.style.borderRadius = "25px"
+        overlay.style.display = "none"
         allElements.forEach((element) => {
             if (element) {
                 element.classList.remove("blured")

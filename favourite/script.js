@@ -13,7 +13,8 @@ let folders = savedFolders ?? []
 
 let folderSettingContainer = document.getElementById("folder-settings")
 
-let dropdownHideTimeout = null
+let alertHideTimeout = null
+let folderSettingsHideTimeout = null
 
 updateFolders()
 
@@ -63,8 +64,8 @@ function showAlert() {
     if (alertShown === 0) {
         alertShown = 1
 
-        clearTimeout(dropdownHideTimeout)
-        dropdownHideTimeout = null
+        clearTimeout(alertHideTimeout)
+        alertHideTimeout = null
 
         alertContainer.classList.remove("scale-down-center")
         alertContainer.classList.add("scale-in-center")
@@ -137,9 +138,9 @@ function closeAlert() {
 
         foldersName.value = ""
 
-        dropdownHideTimeout = setTimeout(() => {
+        alertHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
-            dropdownHideTimeout = null
+            alertHideTimeout = null
         }, 300);
     }
 }
@@ -162,9 +163,9 @@ overlay.addEventListener("click", () => {
 
         foldersName.value = ""
 
-        dropdownHideTimeout = setTimeout(() => {
+        alertHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
-            dropdownHideTimeout = null
+            alertHideTimeout = null
         }, 400);
     }
     if (isFolderSettingsOpen === true) {
@@ -179,8 +180,8 @@ function openFolderSettings(clickedElement) {
     selectedFolder = clickedElement
     console.log(selectedFolder)
 
-    clearTimeout(dropdownHideTimeout)
-    dropdownHideTimeout = null
+    clearTimeout(folderSettingsHideTimeout)
+    folderSettingsHideTimeout = null
 
     let folderContainerName = selectedFolder.closest(".folder").dataset.folderName
     // console.log(folderContainerName)
@@ -218,9 +219,9 @@ function closeFolderSettings() {
         }
     })
 
-    dropdownHideTimeout = setTimeout(() => {
+    folderSettingsHideTimeout = setTimeout(() => {
         folderSettingContainer.style.display = "none"
-        dropdownHideTimeout = null
+        folderSettingsHideTimeout = null
     }, 350);
 
 }
