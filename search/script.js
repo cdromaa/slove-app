@@ -18,9 +18,14 @@ let searchIDCheckboxes = []
 let isOpened = 0
 let alertShown = 0
 
+let dropdownHideTimeout = null
+
 dropdownBtn.addEventListener("click", () => {
     if (isOpened == 0) {
         isOpened = 1
+
+        clearTimeout(dropdownHideTimeout)
+        dropdownHideTimeout = null
 
         dropdownMenu.style.display = "flex"
         dropdownMenu.classList.remove("scale-down-right")
@@ -47,9 +52,10 @@ dropdownBtn.addEventListener("click", () => {
             }
         })
 
-        setTimeout(() => {
-            dropdownMenu.style.display = "none";
-        }, 400);
+        dropdownHideTimeout = setTimeout(() => {
+            dropdownMenu.style.display = "none"
+            dropdownHideTimeout = null
+        }, 400)
     }
 })
 
@@ -66,10 +72,11 @@ overlay.addEventListener("click", () => {
                 element.classList.add("unblured")
             }
         })
-
-        setTimeout(() => {
-            dropdownMenu.style.display = "none";
-        }, 400);
+        
+        dropdownHideTimeout = setTimeout(() => {
+            dropdownMenu.style.display = "none"
+            dropdownHideTimeout = null
+        }, 400)
 
         dropdownBtn.style.borderRadius = "25px";
     }

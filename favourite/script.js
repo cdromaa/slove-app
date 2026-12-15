@@ -13,6 +13,8 @@ let folders = savedFolders ?? []
 
 let folderSettingContainer = document.getElementById("folder-settings")
 
+let dropdownHideTimeout = null
+
 updateFolders()
 
 let savedView = localStorage.getItem("view")
@@ -60,6 +62,9 @@ let alertShown = 0
 function showAlert() {
     if (alertShown === 0) {
         alertShown = 1
+
+        clearTimeout(dropdownHideTimeout)
+        dropdownHideTimeout = null
 
         alertContainer.classList.remove("scale-down-center")
         alertContainer.classList.add("scale-in-center")
@@ -132,22 +137,16 @@ function closeAlert() {
 
         foldersName.value = ""
 
-        setTimeout(() => {
+        dropdownHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
+            dropdownHideTimeout = null
         }, 300);
     }
 }
 
+let isFolderSettingsOpen = false
+
 overlay.addEventListener("click", () => {
-    if (alertShown == 1) {
-        overlay.style.display = "none"
-        allElements.forEach((element) => {
-            if (element) {
-                element.classList.remove("blured")
-                element.classList.add("unblured")
-            }
-        })
-    }
     if (alertShown === 1) {
         alertShown = 0
 
@@ -163,20 +162,26 @@ overlay.addEventListener("click", () => {
 
         foldersName.value = ""
 
-        setTimeout(() => {
+        dropdownHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
+            dropdownHideTimeout = null
         }, 400);
+    }
+    if (isFolderSettingsOpen === true) {
+        closeFolderSettings()
     }
 })
 
 let selectedFolder = null
 
 function openFolderSettings(clickedElement) {
+    isFolderSettingsOpen = true
     selectedFolder = clickedElement
     console.log(selectedFolder)
 
-    let folderContainerID = selectedFolder.closest(".folder").dataset.folderId
-    // console.log(folderContainerID)
+    clearTimeout(dropdownHideTimeout)
+    dropdownHideTimeout = null
+
     let folderContainerName = selectedFolder.closest(".folder").dataset.folderName
     // console.log(folderContainerName)
     let folderContainer = selectedFolder.closest(".folder")
@@ -196,10 +201,10 @@ function openFolderSettings(clickedElement) {
     })
 
     folderSettingContainer.style.display = "flex"
-    return folderContainerID
 }
 
 function closeFolderSettings() {
+    isFolderSettingsOpen = false
     selectedFolder = null
 
     folderSettingContainer.classList.remove("slide-top")
@@ -213,13 +218,16 @@ function closeFolderSettings() {
         }
     })
 
-    setTimeout(() => {
+    dropdownHideTimeout = setTimeout(() => {
         folderSettingContainer.style.display = "none"
-    }, 400);
+        dropdownHideTimeout = null
+    }, 350);
 
 }
 
-function deleteFolder(folderContainerID) {
+function deleteFolder() {
+    let folderContainerID = selectedFolder.closest(".folder").dataset.folderId
+
     folders = folders.filter(folder => folder.id !== folderContainerID)
 
     let foldersData = JSON.stringify(folders)
@@ -228,7 +236,3 @@ function deleteFolder(folderContainerID) {
     closeFolderSettings()
     updateFolders()
 }
-
-overlay.addEventListener("click", () => {
-    closeFolderSettings()
-})
