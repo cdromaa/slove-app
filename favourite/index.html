@@ -24,7 +24,7 @@
 
     <h1>Обране</h1>
 
-    <div class="folders-settings" id="folders-settings">
+    <div class="folders-settings" id="folders-functions">
         <button class="btn" id="settings-btn"><img src="../icons/grid.svg" alt="Сітка"></button>
         <button class="btn" id="add-btn" onclick="showAlert(this)">Створити <img src="../icons/add.svg" alt="Додати"></button>
     </div>
@@ -44,13 +44,11 @@
 
     <div class="folder-settings-container" id="folder-settings">
         <span class="close-settings-btn" onclick="closeFolderSettings()"><img src="../icons/close.svg" alt="close"></span>
-        <span class="folder-settings-header">
-            Дії з папкою "Назва папки"
-        </span>
+        <span class="folder-settings-header" id="folder-settings-header"></span>
         <span class="folder-settings-button"><img class="default-settings" src="../icons/edit.svg" alt="edit"> Перейменувати</span>
         <span class="folder-settings-button"><img class="default-settings" src="../icons/palette.svg" alt="pallete"> Колір</span>
         <hr>
-        <span class="folder-settings-button" style="color: #c1121f;"><img src="../icons/delete.svg" alt="delete"> Видалити</span>
+        <span class="folder-settings-button" style="color: #c1121f;"><img src="../icons/delete.svg" alt="delete" onclick="deleteFolder()"> Видалити</span>
     </div>
 
     <footer id="footer">

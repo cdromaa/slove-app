@@ -20,10 +20,10 @@ let savedView = localStorage.getItem("view")
 let alertContainer = document.getElementById("alert_container")
 let overlay = document.getElementById("overlay")
 let allElements = [
-    document.querySelector("#folders-settings"),
+    document.querySelector("#folders-functions"),
     document.querySelector("#folders-container"),
     document.querySelector("#footer"),
-    document.querySelector("h1")
+    document.querySelector("h1"),
 ]
 
 let view = savedView ?? "list"
@@ -105,7 +105,7 @@ function updateFolders() {
     } else {
         foldersContainer.innerHTML = ""
         folders.forEach(element => {
-            foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}">
+            foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}" data-folder-name="${element.name}">
             <span class="folder-dots" onclick="openFolderSettings(this)"><img src="../icons/dots.svg" alt="меню"></span>
             <span class="folder-name">${element.name}</span>
             <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
@@ -169,26 +169,66 @@ overlay.addEventListener("click", () => {
     }
 })
 
-function deleteFolder(clickedElement) {
-    let folderContainerID = clickedElement.closest(".folder").dataset.folderId
-    console.log(folderContainerID)
+let selectedFolder = null
 
+function openFolderSettings(clickedElement) {
+    selectedFolder = clickedElement
+    console.log(selectedFolder)
+
+    let folderContainerID = selectedFolder.closest(".folder").dataset.folderId
+    // console.log(folderContainerID)
+    let folderContainerName = selectedFolder.closest(".folder").dataset.folderName
+    // console.log(folderContainerName)
+    let folderContainer = selectedFolder.closest(".folder")
+    console.log(folderContainer)
+
+    document.getElementById("folder-settings-header").innerHTML = `Дії з папкою «<b>${folderContainerName}</b>»:`
+
+    folderSettingContainer.classList.remove("slide-bottom")
+    folderSettingContainer.classList.add("slide-top")
+
+    overlay.style.display = "unset"
+    allElements.forEach((element) => {
+        if (element) {
+            element.classList.add("blured")
+            element.classList.remove("unblured")
+        }
+    })
+
+    folderSettingContainer.style.display = "flex"
+    return folderContainerID
+}
+
+function closeFolderSettings() {
+    selectedFolder = null
+
+    folderSettingContainer.classList.remove("slide-top")
+    folderSettingContainer.classList.add("slide-bottom")
+
+    overlay.style.display = "none"
+    allElements.forEach((element) => {
+        if (element) {
+            element.classList.remove("blured")
+            element.classList.add("unblured")
+        }
+    })
+
+    setTimeout(() => {
+        folderSettingContainer.style.display = "none"
+    }, 400);
+
+}
+
+function deleteFolder(folderContainerID) {
     folders = folders.filter(folder => folder.id !== folderContainerID)
 
     let foldersData = JSON.stringify(folders)
     localStorage.setItem("folders", foldersData)
 
+    closeFolderSettings()
     updateFolders()
 }
 
-let selectedFolderId = null
-
-function openFolderSettings(folderId) {
-    selectedFolderId = folderId
-    folderSettingContainer.style.display = "flex"
-}
-
-function closeFolderSettings() {
-    selectedFolderId = null
-    folderSettingContainer.style.display = "none"
-}
+overlay.addEventListener("click", () => {
+    closeFolderSettings()
+})

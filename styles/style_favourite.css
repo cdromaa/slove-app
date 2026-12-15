@@ -380,6 +380,10 @@ body {
     gap: 5px;
 }
 
+.unblured-folder {
+    z-index: 1004;
+}
+
 .btn img {
     filter: brightness(0);
     width: 15px;
@@ -403,6 +407,7 @@ body {
     align-items: start;
     flex-direction: column;
     border-radius: 30px 30px 0px 0px;
+    box-shadow: 0px 0px 35px #6e6d6973;
 }
 
 .folder-settings-container hr {
@@ -457,4 +462,64 @@ body {
     position: absolute;
     filter: brightness(0);
     padding: 10px 20px 0 0;
+}
+
+/* ANIMATION FOR FOLDER SETTINGS */
+
+/* SLIDE TOP */
+
+.slide-top {
+    -webkit-animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    animation: slide-top 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@-webkit-keyframes slide-top {
+    0% {
+        -webkit-transform: translateY(250px);
+        transform: translateY(250px);
+    }
+
+    100% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-top {
+    0% {
+        -webkit-transform: translateY(250px);
+        transform: translateY(250px);
+    }
+
+    100% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+}
+
+/* SLIDE BOTTOM */
+.slide-bottom {
+    -webkit-animation: slide-bottom 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    animation: slide-bottom 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@-webkit-keyframes slide-bottom {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(250px);
+            transform: translateY(250px);
+  }
+}
+@keyframes slide-bottom {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(250px);
+            transform: translateY(250px);
+  }
 }
