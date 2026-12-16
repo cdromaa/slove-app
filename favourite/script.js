@@ -16,6 +16,8 @@ let folderSettingContainer = document.getElementById("folder-settings")
 let alertHideTimeout = null
 let folderSettingsHideTimeout = null
 
+let menuMode = "main"
+
 updateFolders()
 
 let savedView = localStorage.getItem("view")
@@ -234,6 +236,54 @@ function deleteFolder() {
     let foldersData = JSON.stringify(folders)
     localStorage.setItem("folders", foldersData)
 
+    menuMode = "main"
+    folderSettingsHideTimeout = setTimeout(() => {
+        updateMenu()
+        folderSettingsHideTimeout = null
+    }, 350);
+
     closeFolderSettings()
     updateFolders()
+}
+
+let oldFolderSettingsContainer
+
+function updateMenu(){
+    let main = document.getElementById("main")
+    let rename = document.getElementById("rename")
+    let confirmDeletion = document.getElementById("confirmDeletion")
+
+    if (menuMode === "main") {
+        main.style.display = "flex"
+        rename.style.display = "none"
+        confirmDeletion.style.display = "none"
+    }
+    else if (menuMode === "rename") {
+        main.style.display = "none"
+        rename.style.display = "flex"
+    }
+    else if (menuMode === "confirmDeletion") {
+        main.style.display = "none"
+        confirmDeletion.style.display = "flex"
+    }
+}
+
+function renameFolder() {
+    menuMode = "rename"
+    updateMenu()
+}
+
+function cancelRenaming() {
+    menuMode = "main"
+    updateMenu()
+}
+
+function confirmDeletion() {
+    menuMode = "confirmDeletion"
+    updateMenu()
+}
+
+function cancelDeletion() {
+    menuMode = "main"
+    updateMenu()
 }

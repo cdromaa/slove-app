@@ -407,7 +407,8 @@ body {
     align-items: start;
     flex-direction: column;
     border-radius: 30px 30px 0px 0px;
-    box-shadow: 0px 0px 35px #6e6d6973;
+    border: 2px solid var(--border-color);
+    box-shadow: 0px 0px 35px var(--border-color);
 }
 
 .folder-settings-container hr {
@@ -462,6 +463,14 @@ body {
     position: absolute;
     filter: brightness(0);
     padding: 10px 20px 0 0;
+}
+
+#main {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
 }
 
 /* ANIMATION FOR FOLDER SETTINGS */
@@ -522,4 +531,37 @@ body {
     -webkit-transform: translateY(250px);
             transform: translateY(250px);
   }
+}
+
+/* FOLDER ACTIONS */
+
+/* RENAME FOLDER */
+
+.folder-actions {
+    width: 100%;
+    height: 95%;
+    display: none;
+    /* display: flex; */
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+.rename-input {
+    background-color: var(--background-color);
+    width: 90%;
+    height: 40px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 25px;
+    font-family: 'Montserrat';
+    border: solid 2px var(--border-color);
+    position: relative;
+}
+
+.confirm-deletion {
+    margin-top: 30px;
+    height: 50px;
 }
