@@ -10,6 +10,10 @@
     --yellow-second: #f5db66;
     --blue-main: #8ecae6;
     --blue-second: #219ebc;
+    --red-main: #e35053;
+    --red-second: #dd2c2f;
+    --green-main: #4ad66d;
+    --green-second: #25a244;
 }
 
 body {
@@ -539,13 +543,13 @@ body {
 
 .folder-actions {
     width: 100%;
-    height: 95%;
+    height: 100%;
     display: none;
     /* display: flex; */
     justify-content: start;
     align-items: center;
     flex-direction: column;
-    margin-top: 30px;
+    margin-top: 17px;
     gap: 10px;
 }
 
@@ -564,4 +568,23 @@ body {
 .confirm-deletion {
     margin-top: 30px;
     height: 50px;
+}
+
+.style-squares {
+    width: 90%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 10px;
+}
+
+.style-squares img {
+    width: 50px;
+    border-radius: 10px;
+    border: 3px solid var(--border-color);
+}
+
+.selected-style {
+    border: 4px solid #f1f1f1;
 }

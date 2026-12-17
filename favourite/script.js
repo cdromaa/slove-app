@@ -246,17 +246,17 @@ function deleteFolder() {
     updateFolders()
 }
 
-let oldFolderSettingsContainer
-
 function updateMenu(){
     let main = document.getElementById("main")
     let rename = document.getElementById("rename")
     let confirmDeletion = document.getElementById("confirmDeletion")
+    let colorChange = document.getElementById("color")
 
     if (menuMode === "main") {
         main.style.display = "flex"
         rename.style.display = "none"
         confirmDeletion.style.display = "none"
+        colorChange.style.display = "none"
     }
     else if (menuMode === "rename") {
         main.style.display = "none"
@@ -266,6 +266,10 @@ function updateMenu(){
         main.style.display = "none"
         confirmDeletion.style.display = "flex"
     }
+    else if (menuMode === "color") {
+        main.style.display = "none"
+        colorChange.style.display = "flex"
+    }
 }
 
 function renameFolder() {
@@ -273,7 +277,7 @@ function renameFolder() {
     updateMenu()
 }
 
-function cancelRenaming() {
+function cancelColor() {
     menuMode = "main"
     updateMenu()
 }
@@ -285,5 +289,10 @@ function confirmDeletion() {
 
 function cancelDeletion() {
     menuMode = "main"
+    updateMenu()
+}
+
+function colorChanging() {
+    menuMode = "color"
     updateMenu()
 }
