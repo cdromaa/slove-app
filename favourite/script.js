@@ -89,9 +89,17 @@ function discardCreating() {
 
 let foldersName = document.getElementById("folder-name")
 
+function generateId() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16))
+
+    return Array.from(bytes, byte =>
+        byte.toString(16).padStart(2, "0")
+    ).join("")
+}
+
 function continueCreating() {
     folders.push({
-        "id": crypto.randomUUID(),
+        "id": generateId(),
         "name": foldersName.value,
         "style": "yellow",
         "wordIDs": []
