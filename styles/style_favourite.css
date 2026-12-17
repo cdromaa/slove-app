@@ -572,7 +572,7 @@ body {
 
 .style-squares {
     width: 90%;
-    height: 80%;
+    min-height: auto;
     display: flex;
     justify-content: center;
     align-items: start;

@@ -48,10 +48,10 @@
         <div id="main">
             <span class="close-settings-btn" onclick="closeFolderSettings()"><img src="../icons/close.svg" alt="close"></span>
             <span class="folder-settings-header" id="folder-settings-header"></span>
-            <span class="folder-settings-button" onclick="renameFolder()"><img class="default-settings" src="../icons/edit.svg" alt="edit"> Перейменувати</span>
-            <span class="folder-settings-button" onclick="colorChanging()"><img class="default-settings" src="../icons/palette.svg" alt="pallete"> Колір</span>
+            <span class="folder-settings-button" onclick="setMenuMode('rename')"><img class="default-settings" src="../icons/edit.svg" alt="edit"> Перейменувати</span>
+            <span class="folder-settings-button" onclick="setMenuMode('color')"><img class="default-settings" src="../icons/palette.svg" alt="pallete"> Колір</span>
             <hr>
-            <span class="folder-settings-button" style="color: #c1121f;" onclick="confirmDeletion()"><img src="../icons/delete.svg" alt="delete"> Видалити</span>
+            <span class="folder-settings-button" style="color: #c1121f;" onclick="setMenuMode('confirmDeletion')"><img src="../icons/delete.svg" alt="delete"> Видалити</span>
         </div>
 
         <div class="folder-actions" id="rename">
@@ -60,13 +60,13 @@
             <input type="text" name="folder-name-input" id="folder-name-input" class="rename-input">
 
             <div class="alert-buttons">
-                <span class="discard" onclick="cancelChanges()">Скасувати</span>
-                <span class="continue">Підтвердити</span>
+                <span class="discard" onclick="setMenuMode('main')">Скасувати</span>
+                <span class="continue" onclick="renameFolder()">Підтвердити</span>
             </div>
         </div>
 
         <div class="folder-actions" id="color">
-            <span class="close-settings-btn" onclick="cancelColor()"><img src="../icons/close.svg" alt="close"></span>
+            <span class="close-settings-btn" onclick="setMenuMode('main')"><img src="../icons/close.svg" alt="close"></span>
             <span class="folder-settings-header" id="folder-settings-header">Колір папки «<b>Назва</b>»:</span>
             <span class="style-squares">
                 <img src="../icons/yellow_style.svg" alt="yellow">
@@ -79,7 +79,8 @@
         <div class="folder-actions" id="confirmDeletion">
             <span class="confirm-deletion">Точно видалити «<b>Назва</b>»?</span>
             <div class="alert-buttons">
-                <span class="discard" onclick="cancelDeletion()">Скасувати</span>
+                <span class="discard" onclick="setMenuMode('main')
+                ">Скасувати</span>
                 <span class="continue" onclick="deleteFolder()">Видалити</span>
             </div>
         </div>

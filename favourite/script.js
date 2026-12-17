@@ -220,12 +220,6 @@ function closeFolderSettings() {
             element.classList.add("unblured")
         }
     })
-
-    folderSettingsHideTimeout = setTimeout(() => {
-        folderSettingContainer.style.display = "none"
-        folderSettingsHideTimeout = null
-    }, 350);
-
 }
 
 function deleteFolder() {
@@ -246,53 +240,26 @@ function deleteFolder() {
     updateFolders()
 }
 
-function updateMenu(){
-    let main = document.getElementById("main")
-    let rename = document.getElementById("rename")
-    let confirmDeletion = document.getElementById("confirmDeletion")
-    let colorChange = document.getElementById("color")
+const menuSections = {
+    main: document.getElementById("main"),
+    rename: document.getElementById("rename"),
+    color: document.getElementById("color"),
+    confirmDeletion: document.getElementById("confirmDeletion")
+}
 
-    if (menuMode === "main") {
-        main.style.display = "flex"
-        rename.style.display = "none"
-        confirmDeletion.style.display = "none"
-        colorChange.style.display = "none"
-    }
-    else if (menuMode === "rename") {
-        main.style.display = "none"
-        rename.style.display = "flex"
-    }
-    else if (menuMode === "confirmDeletion") {
-        main.style.display = "none"
-        confirmDeletion.style.display = "flex"
-    }
-    else if (menuMode === "color") {
-        main.style.display = "none"
-        colorChange.style.display = "flex"
-    }
+function updateMenu() {
+    Object.entries(menuSections).forEach(([mode, element]) => {
+        element.style.display = mode === menuMode ? "flex" : "none"
+    })
+}
+
+function setMenuMode(mode) {
+    document.getElementById("folder-name-input").value = ""
+
+    menuMode = mode
+    updateMenu()
 }
 
 function renameFolder() {
-    menuMode = "rename"
-    updateMenu()
-}
-
-function cancelColor() {
-    menuMode = "main"
-    updateMenu()
-}
-
-function confirmDeletion() {
-    menuMode = "confirmDeletion"
-    updateMenu()
-}
-
-function cancelDeletion() {
-    menuMode = "main"
-    updateMenu()
-}
-
-function colorChanging() {
-    menuMode = "color"
-    updateMenu()
+    
 }
