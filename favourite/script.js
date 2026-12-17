@@ -191,6 +191,9 @@ function openFolderSettings(clickedElement) {
     console.log(folderContainer)
 
     document.getElementById("folder-settings-header").innerHTML = `Дії з папкою «<b>${folderContainerName}</b>»:`
+    document.getElementById("header-rename").innerHTML = `Перейменувати папку «<b>${folderContainerName}</b>»:`
+    document.getElementById("header-color").innerHTML = `Колір папки «<b>${folderContainerName}</b>»:`
+    document.getElementById("header-confirm-deletion").innerHTML = `Точно видалити папку «<b>${folderContainerName}</b>»?`
 
     folderSettingContainer.classList.remove("slide-bottom")
     folderSettingContainer.classList.add("slide-top")
@@ -220,6 +223,13 @@ function closeFolderSettings() {
             element.classList.add("unblured")
         }
     })
+
+    folderSettingsHideTimeout = setTimeout(() => {
+        folderSettingContainer.style.display = "none";
+        setMenuMode("main")
+        folderSettingsHideTimeout = null
+    }, 300);
+
 }
 
 function deleteFolder() {
@@ -230,12 +240,8 @@ function deleteFolder() {
     let foldersData = JSON.stringify(folders)
     localStorage.setItem("folders", foldersData)
 
-    menuMode = "main"
-    folderSettingsHideTimeout = setTimeout(() => {
-        updateMenu()
-        folderSettingsHideTimeout = null
-    }, 350);
-
+    setMenuMode("main")
+    updateMenu()
     closeFolderSettings()
     updateFolders()
 }
@@ -254,12 +260,33 @@ function updateMenu() {
 }
 
 function setMenuMode(mode) {
-    document.getElementById("folder-name-input").value = ""
+    if (mode === "main") {
+        document.getElementById("folder-name-input").value = ""
+    }
+    else if (mode === "rename") {
+        let folderContainerName = selectedFolder.closest(".folder").dataset.folderName
+        document.getElementById("folder-name-input").value = folderContainerName
+    }
+
 
     menuMode = mode
     updateMenu()
 }
 
 function renameFolder() {
-    
+    let folderContainerId = selectedFolder.closest(".folder").dataset.folderId
+    let newFolderName = document.getElementById("folder-name-input").value
+
+    let folder = folders.find(item => item.id === folderContainerId)
+
+    console.log(folder, newFolderName)
+
+    if (folder !== undefined) {
+        folder.name = newFolderName
+        let foldersData = JSON.stringify(folders)
+        localStorage.setItem("folders", foldersData)
+    }
+
+    closeFolderSettings()
+    updateFolders()
 }

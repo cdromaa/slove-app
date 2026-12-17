@@ -568,6 +568,7 @@ body {
 .confirm-deletion {
     margin-top: 30px;
     height: 50px;
+    font-weight: 400;
 }
 
 .style-squares {
