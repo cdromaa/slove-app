@@ -66,6 +66,8 @@ function showAlert() {
     if (alertShown === 0) {
         alertShown = 1
 
+        foldersName.placeholder = 'Наприклад: "Цікаві слова"'
+
         clearTimeout(alertHideTimeout)
         alertHideTimeout = null
 
@@ -98,20 +100,25 @@ function generateId() {
 }
 
 function continueCreating() {
-    folders.push({
-        "id": generateId(),
-        "name": foldersName.value,
-        "style": "yellow",
-        "wordIDs": []
-    })
+    if (foldersName.value !== "") {
+        folders.push({
+            "id": generateId(),
+            "name": foldersName.value,
+            "style": "yellow",
+            "wordIDs": []
+        })
 
-    updateFolders()
-    console.log(folders)
+        updateFolders()
+        console.log(folders)
 
-    let foldersData = JSON.stringify(folders)
-    localStorage.setItem("folders", foldersData)
+        let foldersData = JSON.stringify(folders)
+        localStorage.setItem("folders", foldersData)
 
-    closeAlert()
+        closeAlert()
+    }
+    else if (foldersName.value === "") {
+        foldersName.placeholder = "Назва обов'язкова!"
+    }
 }
 
 function updateFolders() {
@@ -269,32 +276,77 @@ function updateMenu() {
 
 function setMenuMode(mode) {
     if (mode === "main") {
-        document.getElementById("folder-name-input").value = ""
+        document.getElementById("folder-rename-input").value = ""
     }
     else if (mode === "rename") {
         let folderContainerName = selectedFolder.closest(".folder").dataset.folderName
-        document.getElementById("folder-name-input").value = folderContainerName
+        document.getElementById("folder-rename-input").value = folderContainerName
     }
-
+    else if (mode === "color") {
+        updateSelectedStyle()
+    }
 
     menuMode = mode
     updateMenu()
 }
 
 function renameFolder() {
-    let folderContainerId = selectedFolder.closest(".folder").dataset.folderId
-    let newFolderName = document.getElementById("folder-name-input").value
+    if (document.getElementById("folder-rename-input").value !== "") {
+        let folderContainerId = selectedFolder.closest(".folder").dataset.folderId
+        let newFolderName = document.getElementById("folder-rename-input").value
 
-    let folder = folders.find(item => item.id === folderContainerId)
+        let folder = folders.find(item => item.id === folderContainerId)
 
-    console.log(folder, newFolderName)
+        console.log(folder, newFolderName)
 
-    if (folder !== undefined) {
-        folder.name = newFolderName
-        let foldersData = JSON.stringify(folders)
-        localStorage.setItem("folders", foldersData)
+        if (folder !== undefined) {
+            folder.name = newFolderName
+            let foldersData = JSON.stringify(folders)
+            localStorage.setItem("folders", foldersData)
+        }
+
+        closeFolderSettings()
+        updateFolders()
     }
-
-    closeFolderSettings()
-    updateFolders()
+    else if (document.getElementById("folder-rename-input").value === "") {
+        document.getElementById("folder-rename-input").placeholder = 'Впиши нову назву!'
+    }
 }
+
+let styleSquares = document.querySelectorAll(".style-squares>img")
+
+// console.log(styleSquares)
+
+function updateSelectedStyle() {
+    let folderId = selectedFolder.closest(".folder").dataset.folderId
+    let folder = folders.find(item => item.id === folderId)
+
+    if (!folder) return
+
+    styleSquares.forEach(square => {
+        square.classList.toggle(
+            "selected-style",
+            square.dataset.styleId === folder.style
+        )
+    })
+}
+
+styleSquares.forEach(style => {
+    let styleId = style.dataset.styleId
+
+    style.addEventListener("click", () => {
+        let folderContainerId = selectedFolder.closest(".folder").dataset.folderId
+
+        let folder = folders.find(item => item.id === folderContainerId)
+
+        if (folder !== undefined) {
+            folder.style = styleId
+            let foldersData = JSON.stringify(folders)
+            localStorage.setItem("folders", foldersData)
+        }
+        // console.log(style)
+
+        updateSelectedStyle()
+        updateFolders()
+    })
+});

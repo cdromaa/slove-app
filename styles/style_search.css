@@ -1,3 +1,10 @@
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
 :root {
     --border-color: #b6a453;
     --border-style: 2px solid #b6a453;

@@ -57,7 +57,7 @@
         <div class="folder-actions" id="rename">
             <span class="folder-settings-header" id="header-rename"></span>
 
-            <input type="text" name="folder-name-input" id="folder-name-input" class="rename-input" onclick="this.select()">
+            <input type="text" name="folder-rename-input" id="folder-rename-input" class="rename-input" onclick="this.select()">
 
             <div class="alert-buttons">
                 <span class="discard" onclick="setMenuMode('main')">Скасувати</span>
@@ -69,10 +69,10 @@
             <span class="close-settings-btn" onclick="setMenuMode('main')"><img src="../icons/close.svg" alt="close"></span>
             <span class="folder-settings-header" id="header-color"></span>
             <span class="style-squares">
-                <img src="../icons/yellow_style.svg" alt="yellow">
-                <img src="../icons/blue_style.svg" alt="blue">
-                <img style="border: 4px solid #6b6134" src="../icons/red_style.svg" alt="red">
-                <img src="../icons/green_style.svg" alt="green">
+                <img src="../icons/yellow_style.svg" alt="yellow" id="yellow" data-style-id="yellow">
+                <img src="../icons/blue_style.svg" alt="blue" id="blue" data-style-id="blue">
+                <img src="../icons/red_style.svg" alt="red" id="red" data-style-id="red">
+                <img src="../icons/green_style.svg" alt="green" id="green" data-style-id="green">
             </span>
         </div>
 

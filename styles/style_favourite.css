@@ -1,3 +1,10 @@
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
 :root {
     --border-color: #b6a453;
     --border-style: 2px solid #b6a453;
@@ -10,7 +17,7 @@
     --yellow-second: #f5db66;
     --blue-main: #8ecae6;
     --blue-second: #219ebc;
-    --red-main: #e35053;
+    --red-main: #ff7096;
     --red-second: #dd2c2f;
     --green-main: #4ad66d;
     --green-second: #25a244;
@@ -221,7 +228,7 @@ body {
     margin: auto;
     margin-top: 20px;
     padding-top: 20px;
-    padding-bottom: 30px;
+    padding-bottom: 90px;
     gap: 30px;
     overflow-y: auto;
     box-sizing: border-box;
@@ -280,6 +287,10 @@ body {
     box-shadow: 0 8px 18px rgba(73, 63, 24, 0.1);
 }
 
+.folder:hover .folder-name {
+    text-decoration: underline;
+}
+
 /* Виступ зверху папки */
 
 .folder::before {
@@ -318,17 +329,31 @@ body {
     background-color: var(--blue-second);
 }
 
+.red {
+    background-color: var(--red-main);
+}
+
+.red::before {
+    background-color: var(--red-second);
+}
+
+.green {
+    background-color: var(--green-main);
+}
+
+.green::before {
+    background-color: var(--green-second);
+}
+
 .folder-name {
     font-family: var(--word-font);
     font-size: clamp(1.2rem, 4vw, 2rem);
     font-weight: 500;
     line-height: 1.1;
     line-clamp: 2;
-
     max-width: 100%;
     padding-right: 30px;
     overflow-wrap: anywhere;
-    text-transform: capitalize;
 }
 
 .folder-number-of-words {
@@ -517,24 +542,27 @@ body {
 }
 
 @-webkit-keyframes slide-bottom {
-  0% {
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
-  100% {
-    -webkit-transform: translateY(250px);
-            transform: translateY(250px);
-  }
+    0% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+
+    100% {
+        -webkit-transform: translateY(250px);
+        transform: translateY(250px);
+    }
 }
+
 @keyframes slide-bottom {
-  0% {
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
-  100% {
-    -webkit-transform: translateY(250px);
-            transform: translateY(250px);
-  }
+    0% {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+
+    100% {
+        -webkit-transform: translateY(250px);
+        transform: translateY(250px);
+    }
 }
 
 /* FOLDER ACTIONS */
@@ -583,9 +611,10 @@ body {
 .style-squares img {
     width: 50px;
     border-radius: 10px;
-    border: 3px solid var(--border-color);
+    outline: 2px solid var(--border-color);
+    transition: all 0.1s ease-in-out;
 }
 
-.selected-style {
-    border: 4px solid #f1f1f1;
+.style-squares img.selected-style {
+    outline: 3.5px solid #6b6134;
 }
