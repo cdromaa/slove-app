@@ -47,7 +47,7 @@
     <div class="folder-settings-container" id="folder-settings">
         <div id="main">
             <span class="close-settings-btn" onclick="closeFolderSettings()"><img src="../icons/close.svg" alt="close"></span>
-            <span class="folder-settings-header" id="folder-settings-header"></span>
+            <span class="folder-settings-header" id="folder-settings-header">Дії з папкою «<b></b>»:</span>
             <span class="folder-settings-button" onclick="setMenuMode('rename')"><img class="default-settings" src="../icons/edit.svg" alt="edit"> Перейменувати</span>
             <span class="folder-settings-button" onclick="setMenuMode('color')"><img class="default-settings" src="../icons/palette.svg" alt="pallete"> Колір</span>
             <hr>
@@ -55,7 +55,7 @@
         </div>
 
         <div class="folder-actions" id="rename">
-            <span class="folder-settings-header" id="header-rename"></span>
+            <span class="folder-settings-header" id="header-rename">Перейменувати папку «<b></b>»:</span>
 
             <input type="text" name="folder-rename-input" id="folder-rename-input" class="rename-input" onclick="this.select()">
 
@@ -67,7 +67,7 @@
 
         <div class="folder-actions" id="color">
             <span class="close-settings-btn" onclick="setMenuMode('main')"><img src="../icons/close.svg" alt="close"></span>
-            <span class="folder-settings-header" id="header-color"></span>
+            <span class="folder-settings-header" id="header-color">Колір папки «<b></b>»:</span>
             <span class="style-squares">
                 <img src="../icons/yellow_style.svg" alt="yellow" id="yellow" data-style-id="yellow">
                 <img src="../icons/blue_style.svg" alt="blue" id="blue" data-style-id="blue">
@@ -77,7 +77,7 @@
         </div>
 
         <div class="folder-actions" id="confirmDeletion">
-            <span class="confirm-deletion" id="header-confirm-deletion"></span>
+            <span class="folder-settings-header" id="header-confirm-deletion">Точно видалити папку «<b></b>»?</span>
             <div class="alert-buttons">
                 <span class="continue" onclick="setMenuMode('main')
                 ">Скасувати</span> <!-- continue = скасувати -->

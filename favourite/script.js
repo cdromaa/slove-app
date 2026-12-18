@@ -100,7 +100,7 @@ function generateId() {
 }
 
 function continueCreating() {
-    if (foldersName.value !== "") {
+    if (foldersName.value.trim() !== "") {
         folders.push({
             "id": generateId(),
             "name": foldersName.value,
@@ -127,13 +127,53 @@ function updateFolders() {
         foldersContainer.innerHTML += '<span class="span-empty" id="span-empty">Створи першу папку натиснувши на кнопку «Створити <img src="../icons/add.svg" alt="plus">»</span>'
     } else {
         foldersContainer.innerHTML = ""
-        folders.forEach(element => {
-            foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}" data-folder-name="${element.name}">
-            <span class="folder-dots" onclick="openFolderSettings(this)"><img src="../icons/dots.svg" alt="меню"></span>
-            <span class="folder-name">${element.name}</span>
-            <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
-        </div>`
-        })
+        folders.forEach(folder => {
+            let divFolder = document.createElement("div");
+            divFolder.classList.add("folder", `${folder.style}`)
+            divFolder.dataset.folderName = folder.name
+            divFolder.dataset.folderId = folder.id
+
+            let folderDots = document.createElement("span")
+            folderDots.classList.add("folder-dots")
+            folderDots.addEventListener('click', () => {openFolderSettings(folderDots)})
+
+            let folderImage = document.createElement("img")
+            folderImage.src = "../icons/dots.svg"
+            folderImage.alt = "меню"
+
+            let nameSpan = document.createElement("span")
+            nameSpan.classList.add("folder-name")
+            nameSpan.textContent = folder.name
+
+            let numberOfWordsSpan = document.createElement("span")
+            numberOfWordsSpan.classList.add("folder-number-of-words")
+            numberOfWordsSpan.textContent = `слів: ${folder.wordIDs.length}`
+
+
+
+
+
+            divFolder.appendChild(folderDots)
+            folderDots.appendChild(folderImage)
+            divFolder.appendChild(nameSpan)
+            divFolder.appendChild(numberOfWordsSpan)
+
+            foldersContainer.appendChild(divFolder)
+
+
+            // divFolder.innerHTML = `<span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
+            // <span class="folder-number-of-words">слів: ${folder.wordIDs.length}</span>`
+            // document.querySelectorAll(".folder-dots").addEventListener('click', () => {openFolderSettings(this)})
+            // document.folderContainer.appendChild(divFolder)
+        });
+
+        // folders.forEach(element => {
+        // foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}" data-folder-name="${element.name}">
+        // <span class="folder-dots" onclick="openFolderSettings(this)"><img src="../icons/dots.svg" alt="меню"></span>
+        // <span class="folder-name">${element.name}</span>
+        // <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
+        // </div>`
+        // })
     }
 }
 
@@ -205,10 +245,14 @@ function openFolderSettings(clickedElement) {
     let folderContainer = selectedFolder.closest(".folder")
     console.log(folderContainer)
 
-    document.getElementById("folder-settings-header").innerHTML = `Дії з папкою «<b>${folderContainerName}</b>»:`
-    document.getElementById("header-rename").innerHTML = `Перейменувати папку «<b>${folderContainerName}</b>»:`
-    document.getElementById("header-color").innerHTML = `Колір папки «<b>${folderContainerName}</b>»:`
-    document.getElementById("header-confirm-deletion").innerHTML = `Точно видалити папку «<b>${folderContainerName}</b>»?`
+    document.querySelectorAll(".folder-settings-header>b").forEach((header) => {
+        header.textContent = folderContainerName
+    })
+
+    // document.getElementById("folder-settings-header").textContent = `Дії з папкою «<b>${folderContainerName}</b>»:`
+    // document.getElementById("header-rename").textContent = `Перейменувати папку «<b>${folderContainerName}</b>»:`
+    // document.getElementById("header-color").textContent = `Колір папки «<b>${folderContainerName}</b>»:`
+    // document.getElementById("header-confirm-deletion").textContent = `Точно видалити папку «<b>${folderContainerName}</b>»?`
 
     folderSettingContainer.classList.remove("slide-bottom")
     folderSettingContainer.classList.add("slide-top")
@@ -291,7 +335,7 @@ function setMenuMode(mode) {
 }
 
 function renameFolder() {
-    if (document.getElementById("folder-rename-input").value !== "") {
+    if (document.getElementById("folder-rename-input").value.trim() !== "") {
         let folderContainerId = selectedFolder.closest(".folder").dataset.folderId
         let newFolderName = document.getElementById("folder-rename-input").value
 
