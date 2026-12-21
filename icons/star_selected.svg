@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .cls-1{fill:#e3e3e3}
+    </style>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M8.85 16.825 L12 14.925 L15.15 16.85 L14.325 13.25 L17.1 10.85 L13.45 10.525 L12 7.125 L10.55 10.5 L6.9 10.825 L9.675 13.25 Z M5.825 21 L7.45 13.975 L2 9.25 L9.2 8.625 L12 2 L14.8 8.625 L22 9.25 L16.55 13.975 L18.175 21 L12 17.275 Z M12 12.25 Z" class="cls-1"/>
+  </g>
+  <g id="Layer_2" data-name="Layer 2">
+    <polygon points="16.613,18.679 11.99,16.488 7.359,18.702 8.251,14.035 4.514,10.741 9.688,10.048 12.009,5.798 14.315,10.036 19.486,10.704 15.737,14.017" class="cls-1"/>
+  </g>
+</svg>

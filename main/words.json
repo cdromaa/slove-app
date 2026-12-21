@@ -217,7 +217,7 @@
     {
         "id": 13,
         "word": "Винозорий",
-        "part_of_speech": "Іменник",
+        "part_of_speech": "Прикметник",
         "meanings": [
             {
                 "definition": "Те саме, що борошня́ний",
@@ -233,7 +233,7 @@
     {
         "id": 14,
         "word": "Тлумачний",
-        "part_of_speech": "Іменник",
+        "part_of_speech": "Прикметник",
         "meanings": [
             {
                 "definition": "Те саме, що борошня́ний",
@@ -265,7 +265,7 @@
     {
         "id": 16,
         "word": "П'ята",
-        "part_of_speech": "Прикметник",
+        "part_of_speech": "Іменник",
         "meanings": [
             {
                 "definition": "Те саме, що борошня́ний",
@@ -281,7 +281,7 @@
     {
         "id": 17,
         "word": "Точний",
-        "part_of_speech": "Іменник",
+        "part_of_speech": "Прикметник",
         "meanings": [
             {
                 "definition": "Те саме, що борошня́ний",

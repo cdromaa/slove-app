@@ -430,7 +430,7 @@ input[type="checkbox"]:checked::before {
 
 .results-container {
     width: 90%;
-    height: calc(100vh - 310px);
+    height: calc(100vh - 300px);
     min-height: 200px;
     display: flex;
     align-items: start;
@@ -438,11 +438,13 @@ input[type="checkbox"]:checked::before {
     gap: 10px;
     margin: auto;
     margin-top: 15px;
+    padding-bottom: 120px;
     z-index: 2;
     overflow-y: auto;
     scrollbar-color: var(--border-color);
     scrollbar-width: thin;
     mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+    box-sizing: border-box;
 }
 
 .results-container::-webkit-scrollbar {
