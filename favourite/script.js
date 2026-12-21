@@ -249,11 +249,6 @@ function openFolderSettings(clickedElement) {
         header.textContent = folderContainerName
     })
 
-    // document.getElementById("folder-settings-header").textContent = `Дії з папкою «<b>${folderContainerName}</b>»:`
-    // document.getElementById("header-rename").textContent = `Перейменувати папку «<b>${folderContainerName}</b>»:`
-    // document.getElementById("header-color").textContent = `Колір папки «<b>${folderContainerName}</b>»:`
-    // document.getElementById("header-confirm-deletion").textContent = `Точно видалити папку «<b>${folderContainerName}</b>»?`
-
     folderSettingContainer.classList.remove("slide-bottom")
     folderSettingContainer.classList.add("slide-top")
 
@@ -344,7 +339,7 @@ function renameFolder() {
         console.log(folder, newFolderName)
 
         if (folder !== undefined) {
-            folder.name = newFolderName
+            folder.name = newFolderName.trim()
             let foldersData = JSON.stringify(folders)
             localStorage.setItem("folders", foldersData)
         }
