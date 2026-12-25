@@ -1,4 +1,24 @@
 const wordContainer = document.getElementById("wordContainer");
+let starSelected = 0
+let alertHideTimeout = null
+
+let allElements = [
+    document.querySelector("h1"),
+    document.getElementById("wordContainer"),
+    document.querySelector("footer")
+]
+
+let alertContainer = document.getElementById("alert_container")
+let overlay = document.getElementById("overlay")
+let alertShown = 0
+
+let localStorageFolders = localStorage.getItem("folders")
+let savedFolders = JSON.parse(localStorageFolders)
+let folders = savedFolders ?? []
+console.log(savedFolders)
+console.log(folders)
+
+let folderList = document.getElementById("folder-list")
 
 fetch('./words.json')
     .then(res => res.json())
@@ -41,7 +61,7 @@ fetch('./words.json')
         // Замість старого display: none, робимо таку структуру в innerHTML:
         wordContainer.innerHTML = `
                     <div class='word-card'>
-                        <span class='word'>${post.word}<span class="star-favourite"><img src="../icons/star.svg"></span></span><br></span>
+                        <span class='word'>${post.word}<span class="star-favourite"><img src="../icons/star.svg" id="star" onclick="starSelectedFunction(this)"></span></span><br></span>
                         <span class='above-word part_of_speech'>[${post.part_of_speech}]</span>
                         <hr>
                         
@@ -81,4 +101,86 @@ fetch('./words.json')
                 btnText.textContent = isExpanded ? "Показати менше" : "Показати більше"; // Змінюємо текст кнопки
             });
         }
+        starButton = document.getElementById("star")
     });
+
+function starSelectedFunction(starButton) {
+    // if (starSelected === 0) {
+    //     starSelected = 1
+    //     starButton.src = "../icons/star_selected.svg"
+    // }
+    // else if (starSelected === 1) {
+    //     starSelected = 0
+    //     starButton.src = "../icons/star.svg"
+    // }
+
+    if (alertShown === 0) {
+        alertShown = 1
+
+        clearTimeout(alertHideTimeout)
+        alertHideTimeout = null
+
+        alertContainer.classList.remove("scale-down-center")
+        alertContainer.classList.add("scale-in-center")
+        alertContainer.style.display = "flex"
+        overlay.style.display = "unset"
+        document.body.style.overflow = "hidden"
+
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.add("blured")
+                element.classList.remove("unblured")
+            }
+        })
+    }
+}
+
+overlay.addEventListener("click", () => {
+    discard()
+})
+
+function discard() {
+    if (alertShown === 1) {
+        alertShown = 0
+
+        alertContainer.classList.remove("scale-in-center")
+        alertContainer.classList.add("scale-down-center")
+        overlay.style.display = "none"
+        document.body.style.overflow = "auto"
+        allElements.forEach((element) => {
+            if (element) {
+                element.classList.remove("blured")
+                element.classList.add("unblured")
+            }
+        })
+
+        alertHideTimeout = setTimeout(() => {
+            alertContainer.style.display = "none";
+            alertHideTimeout = null
+        }, 400);
+    }
+}
+
+if (folders !== null) {
+    savedFolders.forEach((folder) => {
+        let folderName = folder.name
+        let folderId = folder.id
+        // console.log(element.name)
+
+        let folderSpan = document.createElement("span")
+        let labelFolderName = document.createElement("label")
+        let inputCheckbox = document.createElement("input")
+
+        folderSpan.classList.add("folder-span")
+        inputCheckbox.setAttribute("type", "checkbox")
+        inputCheckbox.setAttribute("id", folderId)
+        labelFolderName.textContent = `${folderName} `
+        labelFolderName.setAttribute("for", folderId)
+        labelFolderName.appendChild(inputCheckbox)
+        folderSpan.appendChild(labelFolderName)
+
+        // console.log(folderSpan)
+
+        folderList.appendChild(folderSpan)
+    })
+}

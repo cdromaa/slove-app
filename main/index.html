@@ -23,6 +23,23 @@
 
     <h1>Твоє слово дня:</h1>
 
+    <div class="overlay" id="overlay"></div>
+
+    <div class="alert-container" id="alert_container">
+        <span class="alert-text">Додати <b>«Слово»</b> у:</span>
+        <span class="folder-list" id="folder-list">
+            <!-- <span class="folder-span">
+                <label for="folder-name">Цікаві слова<input type="checkbox" id="folder-name">
+                </label>
+            </span> -->
+        </span>
+
+        <div class="alert-buttons">
+            <span class="discard" onclick="discard()">Скасувати</span>
+            <span class="continue" id="continueBtn" onclick="">Підтвердити</span>
+        </div>
+    </div>
+
     <div class="container" id="wordContainer"></div>
 
     <footer>

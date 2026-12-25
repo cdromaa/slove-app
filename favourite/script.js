@@ -135,7 +135,7 @@ function updateFolders() {
 
             let folderDots = document.createElement("span")
             folderDots.classList.add("folder-dots")
-            folderDots.addEventListener('click', () => {openFolderSettings(folderDots)})
+            folderDots.addEventListener('click', () => { openFolderSettings(folderDots) })
 
             let folderImage = document.createElement("img")
             folderImage.src = "../icons/dots.svg"
@@ -149,31 +149,13 @@ function updateFolders() {
             numberOfWordsSpan.classList.add("folder-number-of-words")
             numberOfWordsSpan.textContent = `слів: ${folder.wordIDs.length}`
 
-
-
-
-
             divFolder.appendChild(folderDots)
             folderDots.appendChild(folderImage)
             divFolder.appendChild(nameSpan)
             divFolder.appendChild(numberOfWordsSpan)
 
             foldersContainer.appendChild(divFolder)
-
-
-            // divFolder.innerHTML = `<span class="folder-dots"><img src="../icons/dots.svg" alt="меню"></span>
-            // <span class="folder-number-of-words">слів: ${folder.wordIDs.length}</span>`
-            // document.querySelectorAll(".folder-dots").addEventListener('click', () => {openFolderSettings(this)})
-            // document.folderContainer.appendChild(divFolder)
         });
-
-        // folders.forEach(element => {
-        // foldersContainer.innerHTML += `<div class="folder ${element.style}" data-folder-id="${element.id}" data-folder-name="${element.name}">
-        // <span class="folder-dots" onclick="openFolderSettings(this)"><img src="../icons/dots.svg" alt="меню"></span>
-        // <span class="folder-name">${element.name}</span>
-        // <span class="folder-number-of-words">слів: ${element.wordIDs.length}</span>
-        // </div>`
-        // })
     }
 }
 
@@ -283,7 +265,6 @@ function closeFolderSettings() {
         setMenuMode("main")
         folderSettingsHideTimeout = null
     }, 300);
-
 }
 
 function deleteFolder() {
