@@ -9,6 +9,16 @@
     --background-color: #fdf8e1;
     --border-color: #b6a453;
     --border-style: 2px solid #b6a453;
+
+    /* FOLDER PRESSETS */
+    --yellow-main: #fae588;
+    --yellow-second: #f5db66;
+    --blue-main: #8ecae6;
+    --blue-second: #219ebc;
+    --red-main: #ff7096;
+    --red-second: #dd2c2f;
+    --green-main: #4ad66d;
+    --green-second: #25a244;
 }
 
 body {
@@ -378,7 +388,6 @@ footer a {
     display: flex;
     text-align: center;
     justify-content: center;
-    gap: 5px;
 }
 
 .folder-list {
@@ -387,7 +396,6 @@ footer a {
     /* border: var(--border-style); */
     border-top: 2px solid #b6a453;
     border-bottom: 2px solid #b6a453;
-    border-radius: 5px;
     overflow-y: auto;
     display: flex;
     justify-content: start;

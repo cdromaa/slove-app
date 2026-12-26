@@ -337,7 +337,6 @@ function updateSearchResults() {
 
         let wordClass = wordIsMatch ? "match" : ""
         let partOfSpeechClass = partOfSpeechIsMatch ? "match" : ""
-        // 
 
         let synonymsSpan = ""
 

@@ -1,5 +1,5 @@
 const wordContainer = document.getElementById("wordContainer");
-let starSelected = 0
+let starSelected
 let alertHideTimeout = null
 
 let allElements = [
@@ -61,7 +61,7 @@ fetch('./words.json')
         // Замість старого display: none, робимо таку структуру в innerHTML:
         wordContainer.innerHTML = `
                     <div class='word-card'>
-                        <span class='word'>${post.word}<span class="star-favourite"><img src="../icons/star.svg" id="star" onclick="starSelectedFunction(this)"></span></span><br></span>
+                        <span class='word' data-word-id="${post.id}">${post.word}<span class="star-favourite"><img src="../icons/star.svg" id="star" onclick="starSelectedFunction(this)"></span></span><br></span>
                         <span class='above-word part_of_speech'>[${post.part_of_speech}]</span>
                         <hr>
                         
@@ -101,7 +101,6 @@ fetch('./words.json')
                 btnText.textContent = isExpanded ? "Показати менше" : "Показати більше"; // Змінюємо текст кнопки
             });
         }
-        starButton = document.getElementById("star")
     });
 
 function starSelectedFunction(starButton) {
@@ -113,6 +112,10 @@ function starSelectedFunction(starButton) {
     //     starSelected = 0
     //     starButton.src = "../icons/star.svg"
     // }
+
+    starSelected = starButton
+    let bTag = document.querySelector(".alert-text>b")
+    bTag.textContent = starSelected.closest(".word").textContent
 
     if (alertShown === 0) {
         alertShown = 1
@@ -157,6 +160,9 @@ function discard() {
         alertHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
             alertHideTimeout = null
+            document.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+                checkbox.checked = false
+            })
         }, 400);
     }
 }
@@ -183,4 +189,57 @@ if (folders !== null) {
 
         folderList.appendChild(folderSpan)
     })
+
+    // let folderSpans = document.querySelectorAll(".folder-span")
+    // console.log(folderSpans)
+
+    // folderSpans.forEach((span) => {
+    //     let closestCheckbox = span.closest("input[type='checkbox]")
+    //     console.log(closestCheckbox)
+
+    //     span.addEventListener("click", () => {
+    //         span.style.backgroundColor = "var(--background-color)"
+    //     })
+    // })
+}
+
+let selectedCheckboxesId = []
+let checkboxes = document.querySelectorAll("input[type='checkbox']")
+
+function addCheckboxIDToArray() {
+    selectedCheckboxesId = []
+    checkboxes.forEach(checkbox => {
+        if (checkbox.checked === true) {
+            selectedCheckboxesId.push(checkbox.id)
+        }
+    })
+    console.log(selectedCheckboxesId)
+}
+
+checkboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", () => {
+        addCheckboxIDToArray()
+    })
+})
+
+function addWord() {
+    let wordID = Number(starSelected.closest(".word").dataset.wordId)
+    let folderIDs = []
+
+    selectedCheckboxesId.forEach(checkboxID => {
+        folderIDs.push(folders.find(item => item.id === checkboxID))
+    });
+
+    console.log(wordID)
+    console.log(folderIDs)
+
+    if (folderIDs !== undefined) {
+        folderIDs.forEach(folderID => {
+            let wordIDs = folderID.wordIDs
+            wordIDs.push(wordID)
+            let foldersData = JSON.stringify(folders)
+            localStorage.setItem("folders", foldersData)
+            console.log(wordIDs)
+        })
+    }
 }
