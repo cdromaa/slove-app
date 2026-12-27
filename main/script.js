@@ -18,7 +18,13 @@ let folders = savedFolders ?? []
 console.log(savedFolders)
 console.log(folders)
 
+let selectedCheckboxesId = []
+let checkboxes = document.querySelectorAll("input[type='checkbox']")
+
 let folderList = document.getElementById("folder-list")
+let folderEmptySpan = document.querySelector(".folder-empty")
+
+updateFolderList()
 
 fetch('./words.json')
     .then(res => res.json())
@@ -167,44 +173,35 @@ function discard() {
     }
 }
 
-if (folders !== null) {
-    savedFolders.forEach((folder) => {
-        let folderName = folder.name
-        let folderId = folder.id
-        // console.log(element.name)
+function updateFolderList() {
+    if (folders !== null) {
+        savedFolders.forEach((folder) => {
+            let folderName = folder.name
+            let folderId = folder.id
+            // console.log(element.name)
 
-        let folderSpan = document.createElement("span")
-        let labelFolderName = document.createElement("label")
-        let inputCheckbox = document.createElement("input")
+            let folderSpan = document.createElement("span")
+            let labelFolderName = document.createElement("label")
+            let inputCheckbox = document.createElement("input")
 
-        folderSpan.classList.add("folder-span")
-        inputCheckbox.setAttribute("type", "checkbox")
-        inputCheckbox.setAttribute("id", folderId)
-        labelFolderName.textContent = `${folderName} `
-        labelFolderName.setAttribute("for", folderId)
-        labelFolderName.appendChild(inputCheckbox)
-        folderSpan.appendChild(labelFolderName)
+            folderSpan.classList.add("folder-span")
+            inputCheckbox.setAttribute("type", "checkbox")
+            inputCheckbox.setAttribute("id", folderId)
+            labelFolderName.textContent = `${folderName} `
+            labelFolderName.setAttribute("for", folderId)
+            labelFolderName.appendChild(inputCheckbox)
+            folderSpan.appendChild(labelFolderName)
 
-        // console.log(folderSpan)
+            // console.log(folderSpan)
 
-        folderList.appendChild(folderSpan)
-    })
-
-    // let folderSpans = document.querySelectorAll(".folder-span")
-    // console.log(folderSpans)
-
-    // folderSpans.forEach((span) => {
-    //     let closestCheckbox = span.closest("input[type='checkbox]")
-    //     console.log(closestCheckbox)
-
-    //     span.addEventListener("click", () => {
-    //         span.style.backgroundColor = "var(--background-color)"
-    //     })
-    // })
+            folderEmptySpan.style.display = "none"
+            folderList.appendChild(folderSpan)
+        })
+    }
+    else if (folders === null) {
+        folderEmptySpan.style.display = "flex"
+    }
 }
-
-let selectedCheckboxesId = []
-let checkboxes = document.querySelectorAll("input[type='checkbox']")
 
 function addCheckboxIDToArray() {
     selectedCheckboxesId = []
@@ -233,13 +230,33 @@ function addWord() {
     console.log(wordID)
     console.log(folderIDs)
 
-    if (folderIDs !== undefined) {
-        folderIDs.forEach(folderID => {
-            let wordIDs = folderID.wordIDs
-            wordIDs.push(wordID)
-            let foldersData = JSON.stringify(folders)
-            localStorage.setItem("folders", foldersData)
-            console.log(wordIDs)
-        })
-    }
+    folderIDs.forEach(folderID => {
+        let wordIDs = folderID.wordIDs
+        wordIDs.push(wordID)
+        let foldersData = JSON.stringify(folders)
+        localStorage.setItem("folders", foldersData)
+        console.log(wordIDs)
+    })
+}
+
+function generateId() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16))
+
+    return Array.from(bytes, byte =>
+        byte.toString(16).padStart(2, "0")
+    ).join("")
+}
+
+function createTempFolder() {
+    folders.push({
+        "id": generateId(),
+        "name": "Нова папка",
+        "style": "yellow",
+        "wordIDs": []
+    })
+
+    let foldersData = JSON.stringify(folders)
+    localStorage.setItem("folders", foldersData)
+
+    updateFolderList()
 }
