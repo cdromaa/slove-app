@@ -19,7 +19,7 @@ console.log(savedFolders)
 console.log(folders)
 
 let selectedCheckboxesId = []
-let checkboxes = document.querySelectorAll("input[type='checkbox']")
+let checkboxes
 
 let folderList = document.getElementById("folder-list")
 let folderEmptySpan = document.querySelector(".folder-empty")
@@ -187,6 +187,7 @@ function updateFolderList() {
             folderSpan.classList.add("folder-span")
             inputCheckbox.setAttribute("type", "checkbox")
             inputCheckbox.setAttribute("id", folderId)
+            inputCheckbox.setAttribute("onclick", "addCheckboxIDToArray()")
             labelFolderName.textContent = `${folderName} `
             labelFolderName.setAttribute("for", folderId)
             labelFolderName.appendChild(inputCheckbox)
@@ -205,38 +206,51 @@ function updateFolderList() {
 
 function addCheckboxIDToArray() {
     selectedCheckboxesId = []
+    checkboxes = document.querySelectorAll("input[type='checkbox']")
+
     checkboxes.forEach(checkbox => {
         if (checkbox.checked === true) {
             selectedCheckboxesId.push(checkbox.id)
         }
     })
+    console.log(checkboxes)
     console.log(selectedCheckboxesId)
 }
 
-checkboxes.forEach(checkbox => {
-    checkbox.addEventListener("change", () => {
-        addCheckboxIDToArray()
+// console.log(checkboxes)
+
+function checkingCheckboxes() {
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", () => {
+            addCheckboxIDToArray()
+        })
     })
-})
+}
 
 function addWord() {
-    let wordID = Number(starSelected.closest(".word").dataset.wordId)
-    let folderIDs = []
+    let wordID = Number(starSelected.closest(".word").dataset.wordId) // ID слова з контейнера зі словом
+    let folderIDs = [] // масив з ІД усіх папок
 
     selectedCheckboxesId.forEach(checkboxID => {
         folderIDs.push(folders.find(item => item.id === checkboxID))
-    });
+    }); // перебираємо ІД чекнутих чекбоксів і додаємо в масив folderIDs папки, чиї ІД збігаються з ІД папок у головному масиві з папками folders
 
     console.log(wordID)
     console.log(folderIDs)
 
-    folderIDs.forEach(folderID => {
-        let wordIDs = folderID.wordIDs
-        wordIDs.push(wordID)
-        let foldersData = JSON.stringify(folders)
-        localStorage.setItem("folders", foldersData)
-        console.log(wordIDs)
+    folderIDs.forEach(fold => {
+        
     })
+
+    // if()
+
+    // folderIDs.forEach(folderID => {
+    //     let wordIDs = folderID.wordIDs
+    //     wordIDs.push(wordID)
+    //     let foldersData = JSON.stringify(folders)
+    //     localStorage.setItem("folders", foldersData)
+    //     console.log(wordIDs)
+    // })
 }
 
 function generateId() {
@@ -258,5 +272,11 @@ function createTempFolder() {
     let foldersData = JSON.stringify(folders)
     localStorage.setItem("folders", foldersData)
 
+    addCheckboxIDToArray()
+    checkingCheckboxes()
     updateFolderList()
+
+    checkboxes = document.querySelectorAll("input[type='checkbox']")
+    console.log(checkboxes)
+    console.log("Selected checkboxes: "+selectedCheckboxesId)
 }
