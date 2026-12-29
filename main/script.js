@@ -109,6 +109,9 @@ fetch('./words.json')
         }
     });
 
+// let wordStar = document.getElementById("star")
+// console.log(wordStar)
+
 function starSelectedFunction(starButton) {
     // if (starSelected === 0) {
     //     starSelected = 1
@@ -142,6 +145,7 @@ function starSelectedFunction(starButton) {
             }
         })
     }
+    checkIfWordAlreadyInFolder()
 }
 
 overlay.addEventListener("click", () => {
@@ -166,11 +170,33 @@ function discard() {
         alertHideTimeout = setTimeout(() => {
             alertContainer.style.display = "none";
             alertHideTimeout = null
-            document.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
-                checkbox.checked = false
-            })
+            checkIfWordAlreadyInFolder()
         }, 400);
     }
+}
+
+function checkIfWordAlreadyInFolder() {
+    let folderMatch = []
+
+    document.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+        folderMatch.push(folders.find(item => item.id === checkbox.id))
+        console.log(folderMatch)
+        let wordID = Number(starSelected.closest(".word").dataset.wordId)
+        console.log(wordID)
+
+        folderMatch.forEach(folder => {
+            let wordIDsArray = folder.wordIDs
+            console.log(wordIDsArray)
+
+            if (wordIDsArray.includes(wordID)) {
+                checkbox.checked = true
+                
+            } else {
+                checkbox.checked = false
+                // starSelected.src = "../icons/star.svg"
+            }
+        });
+    })
 }
 
 function updateFolderList() {
@@ -238,19 +264,17 @@ function addWord() {
     console.log(wordID)
     console.log(folderIDs)
 
-    folderIDs.forEach(fold => {
-        
+    folderIDs.forEach(folderID => {
+        let wordIDs = folderID.wordIDs
+
+        if (wordIDs.includes(wordID) === false) {
+            wordIDs.push(wordID)
+            let foldersData = JSON.stringify(folders)
+            localStorage.setItem("folders", foldersData)
+            console.log(wordIDs)
+        }
     })
-
-    // if()
-
-    // folderIDs.forEach(folderID => {
-    //     let wordIDs = folderID.wordIDs
-    //     wordIDs.push(wordID)
-    //     let foldersData = JSON.stringify(folders)
-    //     localStorage.setItem("folders", foldersData)
-    //     console.log(wordIDs)
-    // })
+    discard()
 }
 
 function generateId() {
@@ -278,5 +302,5 @@ function createTempFolder() {
 
     checkboxes = document.querySelectorAll("input[type='checkbox']")
     console.log(checkboxes)
-    console.log("Selected checkboxes: "+selectedCheckboxesId)
+    console.log("Selected checkboxes: " + selectedCheckboxesId)
 }
