@@ -35,6 +35,13 @@ let view = savedView ?? "list"
 
 let addButton = document.getElementById("add-btn")
 
+fetch("../main/words.json")
+    .then(res => res.json())
+    .then(data => {
+        words = data;
+        console.log(words)
+    })
+
 updateView()
 
 settingsBtn.addEventListener("click", () => {
@@ -143,6 +150,8 @@ function updateFolders() {
 
             let nameSpan = document.createElement("span")
             nameSpan.classList.add("folder-name")
+            nameSpan.setAttribute("onclick", "showWords(this)")
+            nameSpan.dataset.nameId = folder.id
             nameSpan.textContent = folder.name
 
             let numberOfWordsSpan = document.createElement("span")
@@ -370,3 +379,19 @@ styleSquares.forEach(style => {
         updateFolders()
     })
 });
+
+function showWords(nameSpan) {
+    let folderId = nameSpan.dataset.nameId
+    console.log(folderId)
+
+    let folder = folders.find(item => item.id === folderId)
+
+    console.log(folder)
+    let wordsArray = folder.wordIDs
+    console.log(wordsArray)
+
+    wordsArray.forEach(wordID => {
+        let word = words.find(item => item.id === wordID)
+        console.log(word.word)
+    });
+}
